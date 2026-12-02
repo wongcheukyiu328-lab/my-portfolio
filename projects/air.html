@@ -6,7 +6,7 @@
 <title>AIR | Rachel Wong</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500;600&family=Inter:wght@400..700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Linotte:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500;600&family=Inter:wght@400..700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Linotte:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -204,40 +204,34 @@
     margin:0 0 28px;text-wrap:balance;
   }
   /* Before / After workflow loops */
-  .wf-pair{display:grid;gap:12px;margin-top:40px}
-  .wf{margin:0;min-width:0;background:#fff;border-radius:20px;padding:24px 24px 28px;
-    --wf-line:#C9C6C1;
-    --wf-idea-bg:#E4EEF9;--wf-idea:#235C94;
-    --wf-spec-bg:#ECE8FA;--wf-spec:#4E43A6;
-    --wf-design-bg:#E1F2EA;--wf-design:#21694F;
-    --wf-build-bg:#FBE6EF;--wf-build:#A02F63;
-    --wf-test-bg:#FAEFD6;--wf-test:#855800}
-  .wf figcaption{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;
-    font-family:var(--f-display);font-size:12px;line-height:16px}
-  .wf-tag{color:var(--muted)}
-  .wf-title{color:var(--ink);font-weight:500}
-  .wf-scroll{overflow-x:auto;margin:0 -24px;padding:0 24px}
+  .wf-pair{display:grid;gap:64px;margin-top:48px}
+  .wf{margin:0;min-width:0;
+    --wf-line:#A3A09B;
+    --wf-c1:#3494BA;--wf-c2:#7684DA;--wf-c3:#459985;--wf-c4:#CC67B6;--wf-c5:#A68913}
+  .wf figcaption{margin:0 0 4px;text-align:left;
+    font-family:'Poppins',var(--f-display);font-size:12px;line-height:16px;font-weight:500;color:var(--ink)}
+  .wf-scroll{overflow-x:auto}
   .wf-loop{position:relative;min-width:600px;padding-top:44px}
-  .wf-loop::before{content:"";position:absolute;left:0;right:0;top:8px;bottom:17px;
-    border:1.5px solid var(--wf-line);border-radius:26px}
+  .wf-loop::before{content:"";position:absolute;left:0;right:0;top:8px;bottom:var(--wf-mid);
+    border:1.5px solid var(--wf-line);border-radius:30px}
+  .wf--before .wf-loop{--wf-mid:16px}
+  .wf--after .wf-loop{--wf-mid:13px}
   .wf-row{position:relative;display:flex;align-items:center;list-style:none;
-    margin:0;padding:0 34px 0 40px}
-  .wf-row > li{background:#fff}
-  .wf-head{display:flex;padding-right:6px;
-    background:linear-gradient(to right,transparent calc(100% - 6px),#fff calc(100% - 6px))!important}
-  .wf-head svg{width:10px;height:12px;fill:none;stroke:var(--wf-line);stroke-width:1.6;
+    margin:0;padding:0 26px 0 36px}
+  .wf-row > li{background:var(--bg)}
+  .wf-head{display:flex;padding-right:8px;
+    background:linear-gradient(to right,transparent calc(100% - 8px),var(--bg) calc(100% - 8px))!important}
+  .wf-head svg path,.wf-arrow svg path{fill:none;stroke:var(--wf-line);stroke-width:1.5;
     stroke-linecap:round;stroke-linejoin:round}
+  .wf-head svg{width:10px;height:12px}
   .wf-arrow{flex:1;display:flex;justify-content:center;min-width:28px;padding:0 4px}
-  .wf-arrow svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.5;
-    stroke-linecap:round;stroke-linejoin:round}
-  .wf-step{font-family:var(--f-display);font-size:14px;line-height:20px;font-weight:500;
-    padding:7px 14px;border-radius:999px;white-space:nowrap}
-  .wf-idea{background:var(--wf-idea-bg)!important;color:var(--wf-idea)}
-  .wf-spec{background:var(--wf-spec-bg)!important;color:var(--wf-spec)}
-  .wf-design{background:var(--wf-design-bg)!important;color:var(--wf-design)}
-  .wf-build{background:var(--wf-build-bg)!important;color:var(--wf-build)}
-  .wf-test{background:var(--wf-test-bg)!important;color:var(--wf-test)}
-  .p-hero .wf-pair + .p-intro{margin-top:32px}
+  .wf-arrow svg{width:16px;height:16px}
+  .wf-step{font-family:'Poppins',var(--f-display);white-space:nowrap;padding:0 6px}
+  .wf--before .wf-step{font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.02em}
+  .wf--after .wf-step{font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.02em}
+  .wf-c1{color:var(--wf-c1)}.wf-c2{color:var(--wf-c2)}.wf-c3{color:var(--wf-c3)}
+  .wf-c4{color:var(--wf-c4)}.wf-c5{color:var(--wf-c5)}
+  .p-hero .wf-pair + .p-intro{margin-top:40px}
   .p-hero .p-intro{
     margin-top:40px;
   }
@@ -834,45 +828,45 @@
       <div><div class="m-lbl">Team</div><div class="m-val">3 product managers, 9 engineers, members from business + marketing team</div></div>
     </div>
 
-    <div class="wf-pair reveal" aria-label="How our workflow changed">
-      <figure class="wf">
-        <figcaption><span class="wf-tag">Before</span><span class="wf-title">Linear, slow loop</span></figcaption>
+    <div class="wf-pair reveal" aria-label="How our workflow changed, before and after">
+      <figure class="wf wf--before">
+        <figcaption>Before POD/ agentic workflow: linear, slower loop</figcaption>
         <div class="wf-scroll">
           <div class="wf-loop">
             <ol class="wf-row">
             <li class="wf-head" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M3 1.5l6 4.5-6 4.5"/></svg></li>
-            <li class="wf-step wf-idea">Idea</li>
+            <li class="wf-step wf-c1">Idea</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-spec">Spec</li>
+            <li class="wf-step wf-c2">Spec</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-design">Design</li>
+            <li class="wf-step wf-c3">Design</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-build">Build</li>
+            <li class="wf-step wf-c4">Build</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-test">Test</li>
+            <li class="wf-step wf-c5">Test</li>
             </ol>
           </div>
         </div>
       </figure>
-      <figure class="wf">
-        <figcaption><span class="wf-tag">After</span><span class="wf-title">Faster and tighter loop</span></figcaption>
+      <figure class="wf wf--after">
+        <figcaption>After: faster and tighter loop</figcaption>
         <div class="wf-scroll">
           <div class="wf-loop">
             <ol class="wf-row">
             <li class="wf-head" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M3 1.5l6 4.5-6 4.5"/></svg></li>
-            <li class="wf-step wf-idea">Idea</li>
+            <li class="wf-step wf-c1">Idea</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-build">Build</li>
+            <li class="wf-step wf-c2">Build</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-build">Build</li>
+            <li class="wf-step wf-c3">Build</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-build">Build</li>
+            <li class="wf-step wf-c4">Build</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-design">Design</li>
+            <li class="wf-step wf-c5">Design</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-build">Build</li>
+            <li class="wf-step wf-c1">Build</li>
             <li class="wf-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></li>
-            <li class="wf-step wf-test">Test</li>
+            <li class="wf-step wf-c2">Test</li>
             </ol>
           </div>
         </div>
