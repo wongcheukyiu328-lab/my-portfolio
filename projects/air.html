@@ -427,12 +427,14 @@
   }
   .figure.token-flow{aspect-ratio:auto;background:none;border-radius:0;margin:40px 0 12px}
   .figure.token-flow img{display:block;width:100%;height:auto}
-  /* Fig. 02 design system landing, gentle pan */
-  .figure .ds-stage{background:#E5E9EA}
-  .figure .ds-stage img.ds-landing{position:absolute;inset:0;width:100%;height:100%;
-    object-fit:cover;object-position:50% 0%;animation:ds-pan 9s ease-in-out infinite alternate}
-  @keyframes ds-pan{0%,12%{object-position:50% 0%}88%,100%{object-position:50% 100%}}
-  @media (prefers-reduced-motion:reduce){.figure .ds-stage img.ds-landing{animation:none}}
+  /* Fig. 02 live landing, rendered at desktop width and scaled to fit (view only) */
+  .figure.ds-figure{aspect-ratio:auto;padding-top:32px}
+  .figure.ds-figure .lp-scroll.ds-stage{position:relative;top:auto;left:auto;right:auto;bottom:auto;
+    aspect-ratio:1400/872;background:#E5E9EA;overflow:hidden}
+  .figure.ds-figure .ds-stage img.ds-landing{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 0%;animation:none;z-index:1}
+  .figure .ds-stage iframe.ds-live{position:absolute;top:0;left:0;width:1400px;height:872px;
+    border:0;transform-origin:0 0;pointer-events:none;background:transparent;z-index:2}
   .figure .lp-bar{position:absolute;top:0;left:0;right:0;height:32px;background:#1a1a1a;display:flex;align-items:center;gap:6px;padding:0 14px;z-index:2}
   .figure .lp-bar .b{width:10px;height:10px;border-radius:50%;background:#444}
   .figure .lp-bar .b:nth-child(1){background:#ff5b56}
@@ -989,6 +991,7 @@
         </div>
         <div class="lp-scroll ds-stage">
           <img class="ds-landing" src="../assets/air-ds-brand.webp" alt="AIR Design System website landing page: AIR logo, Type, Colour, Visuals, Patterns and Design Principles.">
+          <iframe class="ds-live" src="https://air3-design.figma.site" title="AIR Design System website, landing page" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
         </div>
       </div>
       <p class="fig-caption">Fig. 02: AIR Design System website</p>
@@ -1650,6 +1653,15 @@
         hideTimer = setTimeout(() => toast.classList.remove('is-on'), 1800);
       });
     });
+  })();
+</script>
+<script>
+  (function(){
+    var st=document.querySelector('.ds-stage'), fr=st&&st.querySelector('.ds-live');
+    if(!fr) return;
+    function fit(){ fr.style.transform='scale('+(st.clientWidth/1400)+')'; }
+    fit();
+    if(window.ResizeObserver){ new ResizeObserver(fit).observe(st); } else { window.addEventListener('resize',fit); }
   })();
 </script>
 </body>
