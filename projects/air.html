@@ -41,7 +41,7 @@
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
 
-  .wrap{max-width:920px;margin:0 auto;padding:0 var(--pad);position:relative}
+  .wrap{max-width:calc(520px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad);position:relative}
   .wrap-wide{max-width:1260px;margin:0 auto;padding:0 var(--pad);position:relative}
 
   /* ============================================================
@@ -211,11 +211,11 @@
   .wf figcaption{margin:0 0 4px;text-align:left;
     font-family:'Poppins',var(--f-display);font-size:12px;line-height:16px;font-weight:500;color:var(--ink)}
   .wf-scroll{overflow-x:auto}
-  .wf-loop{position:relative;min-width:600px;padding-top:44px}
+  .wf-loop{position:relative;min-width:480px;padding-top:44px}
   .wf-loop::before{content:"";position:absolute;left:0;right:0;top:8px;bottom:var(--wf-mid);
     border:1.5px solid var(--wf-line);border-radius:30px}
-  .wf--before .wf-loop{--wf-mid:16px}
-  .wf--after .wf-loop{--wf-mid:13px}
+  .wf--before .wf-loop{--wf-mid:14px}
+  .wf--after .wf-loop{--wf-mid:11px}
   .wf-row{position:relative;display:flex;align-items:center;list-style:none;
     margin:0;padding:0 26px 0 36px}
   .wf-row > li{background:var(--bg)}
@@ -224,11 +224,11 @@
   .wf-head svg path,.wf-arrow svg path{fill:none;stroke:var(--wf-line);stroke-width:1.5;
     stroke-linecap:round;stroke-linejoin:round}
   .wf-head svg{width:10px;height:12px}
-  .wf-arrow{flex:1;display:flex;justify-content:center;min-width:28px;padding:0 4px}
+  .wf-arrow{flex:1;display:flex;justify-content:center;min-width:20px;padding:0 2px}
   .wf-arrow svg{width:16px;height:16px}
-  .wf-step{font-family:'Poppins',var(--f-display);white-space:nowrap;padding:0 6px}
-  .wf--before .wf-step{font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.02em}
-  .wf--after .wf-step{font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.02em}
+  .wf-step{font-family:'Poppins',var(--f-display);white-space:nowrap;padding:0 4px}
+  .wf--before .wf-step{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.02em}
+  .wf--after .wf-step{font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.02em}
   .wf-c1{color:var(--wf-c1)}.wf-c2{color:var(--wf-c2)}.wf-c3{color:var(--wf-c3)}
   .wf-c4{color:var(--wf-c4)}.wf-c5{color:var(--wf-c5)}
   .p-hero .wf-pair + .p-intro{margin-top:40px}
@@ -362,7 +362,7 @@
   /* Audience list (Step 05) — eyebrow + paragraph, hairline dividers */
   .audience-list{margin:40px 0 8px;display:flex;flex-direction:column}
   .audience-list .row{
-    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    display:grid;grid-template-columns:1fr;gap:12px;
     padding:28px 0;border-top:1px solid var(--line);
   }
   .audience-list .row:last-child{border-bottom:1px solid var(--line)}
@@ -399,7 +399,7 @@
   /* Reflection block */
   .reflection{
     margin:48px 0 8px;
-    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    display:grid;grid-template-columns:1fr;gap:12px;
   }
   .reflection .lbl{
     font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;
@@ -461,16 +461,15 @@
   /* Fig.06 uses its own native aspect (1440x856 from source) */
   .figure.video.wide{aspect-ratio:1440/856;background:#fff}
   .figure.video.wide video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transform-origin:center center}
-  /* Desktop: Fig.06 breaks out of the audience-list body column and
-     spans the full .wrap content width (same as Fig.04). The 274px
-     offset = 200px label column + 40px grid gap + 34px li padding. */
+  /* Desktop: Fig.06/08 break out of the numbered-list indent and
+     span the full .wrap content width (34px = li padding). */
   @media (min-width:801px){
     .audience-list .row .body ol.findings li .video-pair.wide-demo,
     .audience-list .row .body ol.findings li .figure.demo-wide,
     .audience-list .row .body ol.findings li .demo-wide-caption,
     .audience-list .row .body ol.findings li .demo-wide-actions{
-      margin-left:-274px;
-      width:calc(100% + 274px);
+      margin-left:-34px;
+      width:calc(100% + 34px);
     }
     .audience-list .row .body ol.findings li .figure.demo-wide{
       margin-top:28px;margin-bottom:8px;
