@@ -795,6 +795,12 @@
   /* Small grey labels and eyebrows in the body font (Inter) */
   .meta-strip .m-lbl,.two-col .col .m-lbl,.audience-list .row .lbl,.reflection .lbl,.sec-label,
   .stats-block .stats-label,.stat .lbl,.example-stat__lbl,.next-cta .eyebrow,.eyebrow{font-family:var(--f-sans)}
+  /* Modal spec tabs (desktop / mobile) */
+  .spec-tabs{display:flex;width:fit-content;gap:2px;padding:3px;margin:20px 0 12px;border-radius:999px;background:rgba(0,37,54,.06)}
+  .spec-tabs button{font:500 13px/18px var(--f-sans);color:var(--muted,#6b6b6b);background:none;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .spec-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .spec-tabs button:focus-visible{outline:2px solid var(--air-blue,#41A7D7);outline-offset:2px}
+  ol.findings li [role=tabpanel] > .figure.figma-shot{margin-top:0}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -1272,10 +1278,22 @@
                 but how it should render and behave: rules, edge cases and
                 transitions. Being explicit gives agents the same context a
                 designer would have.
-                <div class="figure figma-shot flush" aria-label="AIR Modals (desktop): design specifications page">
-                  <img src="../air-modals-spec.png" alt="AIR design system spec page for modals (desktop): two modal mockups (account recovery menu, recover my account flow) on the left and rule cards (desktop rules, general spacing, transition scope) on the right." />
+                <div class="spec-tabs" role="tablist" aria-label="Modal spec">
+                  <button type="button" role="tab" aria-selected="true" aria-controls="spec-desktop" id="tab-desktop">Desktop</button>
+                  <button type="button" role="tab" aria-selected="false" aria-controls="spec-mobile" id="tab-mobile" tabindex="-1">Mobile</button>
                 </div>
-                <p class="fig-caption">Fig. 06: Design spec for modals, with explicit rules on width, height, motion behaviour…. written for both designers and agents to render the component identically.</p>
+                <div id="spec-desktop" role="tabpanel" aria-labelledby="tab-desktop">
+                <div class="figure figma-shot flush" aria-label="AIR Modals (desktop): design specifications page">
+                    <img src="../air-modals-spec.png" alt="AIR design system spec page for modals (desktop): two modal mockups (account recovery menu, recover my account flow) on the left and rule cards (desktop rules, general spacing, transition scope) on the right." />
+                  </div>
+                  <p class="fig-caption">Fig. 06: Design spec for modals, with explicit rules on width, height, motion behaviour…. written for both designers and agents to render the component identically.</p>
+                </div>
+                <div id="spec-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden>
+                  <div class="figure figma-shot flush" aria-label="AIR Modals (mobile): design specifications page">
+                    <img src="../air-modals-spec-mobile.png" loading="lazy" alt="AIR design system spec page for modals (mobile): two full-page mobile mockups (help menu, reset account steps with sticky actions) on the left and rule cards (mobile rules, general spacing, sticky action area) on the right." />
+                  </div>
+                  <p class="fig-caption">Fig. 06: Design spec for modals (mobile), with explicit rules on the full-page surface, spacing and sticky bottom actions, written for both designers and agents to render the component identically.</p>
+                </div>
               </li>
             </ol>
           </div>
@@ -1712,6 +1730,16 @@
     function fit(){ boxes.forEach(function(b){ var l=b.querySelector('.wf-loop'); l.style.zoom=1;
       var r=b.clientWidth/l.scrollWidth; l.style.zoom=r<1?r:1; }); }
     fit(); window.addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+  })();
+</script>
+<script>
+  /* Modal spec tabs */
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.spec-tabs [role=tab]'));
+    function pick(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
+    tabs.forEach(function(t,i){ t.addEventListener('click',function(){pick(t)});
+      t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); }}); });
   })();
 </script>
 </body>
