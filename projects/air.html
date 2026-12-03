@@ -427,12 +427,12 @@
   }
   .figure.token-flow{aspect-ratio:auto;background:none;border-radius:0;margin:40px 0 12px}
   .figure.token-flow img{display:block;width:100%;height:auto}
-  /* Fig. 02 live embed of the design system site */
+  /* Fig. 02 design system landing, gentle pan */
   .figure .ds-stage{background:#E5E9EA}
-  .figure .ds-stage img.ds-fallback{position:absolute;inset:0;width:100%;height:100%;
-    object-fit:contain;animation:none;z-index:1}
-  .figure .ds-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
-    background:transparent;z-index:2}
+  .figure .ds-stage img.ds-landing{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 0%;animation:ds-pan 9s ease-in-out infinite alternate}
+  @keyframes ds-pan{0%,12%{object-position:50% 0%}88%,100%{object-position:50% 100%}}
+  @media (prefers-reduced-motion:reduce){.figure .ds-stage img.ds-landing{animation:none}}
   .figure .lp-bar{position:absolute;top:0;left:0;right:0;height:32px;background:#1a1a1a;display:flex;align-items:center;gap:6px;padding:0 14px;z-index:2}
   .figure .lp-bar .b{width:10px;height:10px;border-radius:50%;background:#444}
   .figure .lp-bar .b:nth-child(1){background:#ff5b56}
@@ -982,14 +982,13 @@
         </p>
       </div>
 
-      <div class="figure ds-figure reveal" aria-label="AIR Design System website, live">
+      <div class="figure ds-figure reveal" aria-label="AIR Design System website">
         <div class="lp-bar">
           <span class="b"></span><span class="b"></span><span class="b"></span>
           <span class="url">air3-design.figma.site</span>
         </div>
         <div class="lp-scroll ds-stage">
-          <img class="ds-fallback" src="../assets/air-ds-brand.webp" alt="AIR Design System website landing page: AIR logo, Type, Colour, Visuals, Patterns and Design Principles.">
-          <iframe src="https://air3-design.figma.site" title="AIR Design System website" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <img class="ds-landing" src="../assets/air-ds-brand.webp" alt="AIR Design System website landing page: AIR logo, Type, Colour, Visuals, Patterns and Design Principles.">
         </div>
       </div>
       <p class="fig-caption">Fig. 02: AIR Design System website</p>
