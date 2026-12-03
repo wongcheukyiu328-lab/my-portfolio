@@ -458,24 +458,26 @@
   }
   /* Browser chrome — dots + url + ext arrow */
   .design-preview__chrome{
-    display:flex;align-items:center;gap:8px;
-    padding:10px 14px;
-    background:#ECE9E2;
-    border-bottom:1px solid var(--line);
-    font-family:var(--f-mono);font-size:11.5px;color:#7a7671;letter-spacing:.01em;
+    position:relative;display:flex;align-items:center;gap:8px;
+    height:38px;padding:0 13px;box-sizing:border-box;
+    background:linear-gradient(#F6F6F8,#EFEEF2);
+    border-bottom:1px solid #E2E1E6;
   }
   .design-preview__chrome .dot{
-    width:9px;height:9px;border-radius:50%;background:rgba(19,19,19,.16);flex:0 0 auto;
+    width:12px;height:12px;border-radius:50%;flex:0 0 auto;
+    box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14);
   }
-  .design-preview__chrome .dot:nth-child(1){background:#ff5b56}
-  .design-preview__chrome .dot:nth-child(2){background:#ffbd2e}
-  .design-preview__chrome .dot:nth-child(3){background:#27c93f}
+  .design-preview__chrome .dot:nth-child(1){background:#ED6A5E}
+  .design-preview__chrome .dot:nth-child(2){background:#F4BF4F}
+  .design-preview__chrome .dot:nth-child(3){background:#61C554}
   .design-preview__url{
-    margin-left:8px;flex:1;color:#2a2a2a;
+    position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 140px);
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f-body),system-ui,sans-serif;
+    font-size:13px;font-weight:600;color:#4A4A4F;letter-spacing:0;
   }
   .design-preview__ext{
-    width:14px;height:14px;color:#7a7671;flex:0 0 auto;opacity:.7;
+    margin-left:auto;width:14px;height:14px;color:#7a7671;flex:0 0 auto;opacity:.7;
     transition:transform .2s var(--ease),opacity .2s var(--ease);
   }
   .design-preview__ext svg{width:100%;height:100%;display:block}

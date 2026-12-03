@@ -282,16 +282,8 @@
     background:#0e0d0c;
     position:relative;
   }
-  .hero-image .lp-bar{
-    position:absolute;top:0;left:0;right:0;
-    height:32px;background:#1a1a1a;display:flex;align-items:center;gap:6px;padding:0 14px;z-index:2;
-  }
-  .hero-image .lp-bar .b{width:10px;height:10px;border-radius:50%;background:#444}
-  .hero-image .lp-bar .b:nth-child(1){background:#ff5b56}
-  .hero-image .lp-bar .b:nth-child(2){background:#ffbd2e}
-  .hero-image .lp-bar .b:nth-child(3){background:#27c93f}
-  .hero-image .lp-bar .url{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:#aaa;letter-spacing:.05em}
-  .hero-image .lp-scroll{position:absolute;top:32px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
+  .hero-image .lp-bar{position:absolute;top:0;left:0;right:0;height:38px;z-index:2}
+  .hero-image .lp-scroll{position:absolute;top:38px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
   .hero-image .lp-scroll img{width:100%;display:block;animation:scroll-y 22s ease-in-out infinite alternate}
   @keyframes scroll-y{0%{transform:translateY(0)}100%{transform:translateY(-61%)}}
 
@@ -428,27 +420,34 @@
   .figure.token-flow{aspect-ratio:auto;background:none;border-radius:0;margin:40px 0 12px}
   .figure.token-flow img{display:block;width:100%;height:auto}
   /* Fig. 02 live landing, rendered at desktop width and scaled to fit (view only) */
-  .figure.ds-figure{aspect-ratio:auto;padding-top:32px}
+  .figure.ds-figure{aspect-ratio:auto;padding-top:38px}
   .figure.ds-figure .lp-scroll.ds-stage{position:relative;top:auto;left:auto;right:auto;bottom:auto;
     aspect-ratio:1400/872;background:#E5E9EA;overflow:hidden}
   .figure.ds-figure .ds-stage img.ds-landing{position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;object-position:50% 0%;animation:none;z-index:1}
   .figure .ds-stage iframe.ds-live{position:absolute;top:0;left:0;width:1400px;height:872px;
     border:0;transform-origin:0 0;pointer-events:none;background:transparent;z-index:2}
-  .figure .lp-bar{position:absolute;top:0;left:0;right:0;height:32px;background:#1a1a1a;display:flex;align-items:center;gap:6px;padding:0 14px;z-index:2}
-  .figure .lp-bar .b{width:10px;height:10px;border-radius:50%;background:#444}
-  .figure .lp-bar .b:nth-child(1){background:#ff5b56}
-  .figure .lp-bar .b:nth-child(2){background:#ffbd2e}
-  .figure .lp-bar .b:nth-child(3){background:#27c93f}
-  .figure .lp-bar .url{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:#aaa;letter-spacing:.05em}
-  .figure .lp-scroll{position:absolute;top:32px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
+  /* Browser window chrome (light macOS style), shared by every .lp-bar */
+  .lp-bar{display:flex;align-items:center;gap:8px;padding:0 13px;
+    background:linear-gradient(#F6F6F8,#EFEEF2);border-bottom:1px solid #E2E1E6;box-sizing:border-box}
+  .lp-bar .b{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+  .lp-bar .b:nth-child(1){background:#ED6A5E}
+  .lp-bar .b:nth-child(2){background:#F4BF4F}
+  .lp-bar .b:nth-child(3){background:#61C554}
+  .lp-bar .url{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 140px);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f-body),system-ui,sans-serif;
+    font-size:13px;font-weight:600;color:#4A4A4F;letter-spacing:0}
+  .figure:has(> .lp-bar),.hero-image:has(.lp-bar){box-shadow:0 0 0 1px #E2E1E6}
+  .figure .lp-bar{position:absolute;top:0;left:0;right:0;height:38px;z-index:2}
+  .figure .lp-scroll{position:absolute;top:38px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
   .figure .lp-scroll img{width:100%;display:block;animation:scroll-y-loop 22s linear infinite}
   @keyframes scroll-y-loop{
     0%, 4%   {transform:translateY(0)}
     100%     {transform:translateY(-61%)}
   }
   /* Full-height figure — natural aspect, no scroll */
-  .figure.full{aspect-ratio:auto;padding-top:32px;background:#fff}
+  .figure.full{aspect-ratio:auto;padding-top:38px;background:#fff}
   .figure.full .lp-scroll{position:static;top:auto;left:auto;right:auto;bottom:auto}
   .figure.full .lp-scroll img{animation:none}
 
