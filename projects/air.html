@@ -828,8 +828,8 @@
       <ol class="sub">
         <li><a href="#step-01" data-spy>Step 1 · Foundations</a></li>
         <li><a href="#step-02" data-spy>Step 2 · Principles</a></li>
-        <li><a href="#step-03" data-spy>Step 3 · Workflow</a></li>
-        <li><a href="#step-04" data-spy>Step 4 · Repo</a></li>
+        <!-- <li><a href="#step-03" data-spy>Step 3 · Workflow</a></li> (archived) -->
+        <li><a href="#step-04" data-spy>Step 3 · Repo</a></li>
       </ol>
     </li>
     <li><a href="#step-05" data-spy>Progress and impact</a></li>
@@ -1022,7 +1022,9 @@
 </section>
 
 <!-- Step 03 — Workflow with engineering -->
-<section id="step-03">
+<!-- ARCHIVED (Dec 2026): Step 3 "A single source of truth for collaboration".
+     Hidden from the page; remove the hidden attribute and restore the nav link to bring it back. -->
+<section id="step-03" hidden>
   <div class="wrap">
     <article class="chap reveal">
       <header class="chap-head">
@@ -1066,10 +1068,10 @@
     <article class="chap reveal">
       <header class="chap-head">
         <div class="chap-no">
-          Step<b>04</b>
+          Step<b>03</b>
           Repo
         </div>
-        <h3>4. Structuring the design repo</h3>
+        <h3>3. Structuring the design repo</h3>
       </header>
       <div class="chap-body">
         <p>
@@ -1165,7 +1167,7 @@
           </ul>
         </div>
       </div>
-      <p class="fig-caption">Fig. 04: the repo as a branching diagram. Code on one side, docs on the other; every folder has one job.</p>
+      <p class="fig-caption">Fig. 03: the repo as a branching diagram. Code on one side, docs on the other; every folder has one job.</p>
     </article>
   </div>
 </section>
@@ -1176,10 +1178,10 @@
     <article class="chap reveal">
       <header class="chap-head">
         <div class="chap-no">
-          Step<b>05</b>
+          Step<b>04</b>
           Adoption
         </div>
-        <h3>5. Adoption is the real test</h3>
+        <h3>4. Adoption is the real test</h3>
       </header>
       <div class="chap-body">
         <p>
@@ -1214,7 +1216,7 @@
                         <source src="../fig-05-context-change.mp4" type="video/mp4">
                       </video>
                     </figure>
-                    <p class="fig-caption">Fig. 05a: Context change for the whole page.</p>
+                    <p class="fig-caption">Fig. 04a: Context change for the whole page.</p>
                   </div>
                   <div class="vcell">
                     <figure class="figure video">
@@ -1222,7 +1224,7 @@
                         <source src="../fig-05-page-slide.mp4" type="video/mp4">
                       </video>
                     </figure>
-                    <p class="fig-caption">Fig. 05b: Page slide. UI components that appear in the same position across pages are treated as a static overlay and are not affected by the slide transition.</p>
+                    <p class="fig-caption">Fig. 04b: Page slide. UI components that appear in the same position across pages are treated as a static overlay and are not affected by the slide transition.</p>
                   </div>
                 </div>
                 <div class="video-pair wide-demo reveal">
@@ -1232,7 +1234,7 @@
                         <source src="../fig-06-verify-credentials.mp4" type="video/mp4">
                       </video>
                     </figure>
-                    <p class="fig-caption">Fig. 06: A prototype of the "verify credentials on behalf" flow, shared with stakeholders for review.</p>
+                    <p class="fig-caption">Fig. 05: A prototype of the "verify credentials on behalf" flow, shared with stakeholders for review.</p>
                   </div>
                 </div>
               </li>
@@ -1252,7 +1254,7 @@
                 <div class="figure figma-shot flush reveal" aria-label="AIR Modals (desktop): design specifications page">
                   <img src="../air-modals-spec.png" alt="AIR design system spec page for modals (desktop): two modal mockups (account recovery menu, recover my account flow) on the left and rule cards (desktop rules, general spacing, transition scope) on the right." />
                 </div>
-                <p class="fig-caption">Fig. 07: Design spec for modals, with explicit rules on width, height, motion behaviour…. written for both designers and agents to render the component identically.</p>
+                <p class="fig-caption">Fig. 06: Design spec for modals, with explicit rules on width, height, motion behaviour…. written for both designers and agents to render the component identically.</p>
               </li>
             </ol>
           </div>
@@ -1274,7 +1276,7 @@
                     <source src="../sso-prototype.mp4" type="video/mp4">
                   </video>
                 </a>
-                <p class="fig-caption demo-wide-caption">Fig. 06: A live AIR sign-up flow prototype — the kind of artefact that now replaces a written PRD for direction calls. <a href="https://sso-poc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--air-blue);text-decoration:underline;text-underline-offset:2px">Open the prototype →</a></p>
+                <p class="fig-caption demo-wide-caption">Fig. 07: A live AIR sign-up flow prototype — the kind of artefact that now replaces a written PRD for direction calls. <a href="https://sso-poc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--air-blue);text-decoration:underline;text-underline-offset:2px">Open the prototype →</a></p>
               </li>
               <li>
                 <b>The repo is becoming the source of truth for product
