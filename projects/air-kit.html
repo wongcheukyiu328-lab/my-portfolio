@@ -209,7 +209,7 @@
   @media (max-width:1180px){.page-nav{display:none}}
 
   /* ===== Hero ===== */
-  .p-hero{padding:130px 0 40px}
+  .p-hero{padding:120px 0 40px}
   .p-hero .p-hero-logo{
     display:block;width:56px;height:56px;margin:0 0 24px;
     border-radius:14px;
@@ -707,6 +707,10 @@
   .p-hero h1,h2.sec,.sec,.chap h3,.approach-block h4{
     font-family:'General Sans',var(--f-display),system-ui,sans-serif;font-weight:600}
   .p-hero h1{font-size:16px;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
+
+  /* Date line sits under the page title */
+  .p-hero h1{margin:0 0 6px}
+  .p-hero h1 + .tagline{margin:0 0 24px}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -746,9 +750,8 @@
 <!-- ============ HERO ============ -->
 <section class="p-hero">
   <div class="wrap">
-    <img class="p-hero-logo reveal" src="../assets/air-icon.svg" alt="AIR" width="56" height="56">
-    <p class="tagline reveal">AIR Kit @ Moca Network · Aug 2025 — Now</p>
     <h1 class="reveal">AIR Kit: a reusable SDK for onboarding, credentials, and identity checks</h1>
+    <p class="tagline reveal">Aug 2025 — Now</p>
     <p class="lede reveal">
       AIR Kit is the productized SDK layer of AIR: it packages onboarding,
       reusable credentials and embedded wallet flows so ecosystem partners do

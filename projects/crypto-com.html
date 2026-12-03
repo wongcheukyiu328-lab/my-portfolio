@@ -199,7 +199,7 @@
   }
 
   /* Hero */
-  .p-hero{padding:90px 0 40px}
+  .p-hero{padding:120px 0 40px}
   .p-hero .tagline{
     font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);
     margin:0 0 24px;
@@ -1271,6 +1271,10 @@
   .p-hero h1,h2.sec,.sec,.chap h3,.approach-block h4{
     font-family:'General Sans',var(--f-display),system-ui,sans-serif;font-weight:600}
   .p-hero h1{font-size:16px;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
+
+  /* Date line sits under the page title */
+  .p-hero h1{margin:0 0 6px}
+  .p-hero h1 + .tagline{margin:0 0 24px}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -1315,9 +1319,8 @@
 
 <section class="p-hero">
   <div class="wrap">
-    <img class="p-hero-logo reveal" src="../assets/cdc-logo.svg" alt="crypto.com" width="140">
-    <p class="tagline reveal">crypto.com · Nov 2020 — Jan 2023</p>
     <h1 class="reveal">Scaling crypto.com design system with design tokens</h1>
+    <p class="tagline reveal">Nov 2020 — Jan 2023</p>
     <p class="lede reveal">
       The crypto.com design system is a shared foundation across
       <a href="https://accounts.crypto.com/en-US/login?from=mainapp-web&amp;redirect=%2Fhub%2Fmarket%3F_gl%3D1*4wk9iu*_gcl_au*MzE3NDIzMDQuMTc3NzAxMjU1Nw..*_ga*ODAzMDQyMDIyLjE3NzA3ODI2MzY.*_ga_PC0RNJG7RR*czE3Nzc4ODQzNTMkbzEkZzEkdDE3Nzc4ODQ2MDkkajM2JGwwJGgwJGRHaFhUMHZsR3BxdEVOSy1laHV4Vjd6elVrcThlMEQ0X0dn" target="_blank" rel="noopener noreferrer" class="lede-link">crypto.com app</a>,
