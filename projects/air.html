@@ -212,7 +212,7 @@
     --wf-c1:#3494BA;--wf-c2:#7684DA;--wf-c3:#459985;--wf-c4:#CC67B6;--wf-c5:#A68913}
   .wf figcaption{margin:0 0 4px;text-align:left;
     font-family:'Poppins',var(--f-display);font-size:12px;line-height:16px;font-weight:500;color:var(--ink)}
-  .wf-scroll{overflow-x:auto}
+  .wf-scroll{overflow:hidden}
   .wf-loop{position:relative;min-width:480px;padding-top:44px}
   .wf-loop::before{content:"";position:absolute;left:0;right:0;top:8px;bottom:var(--wf-mid);
     border:1.5px solid var(--wf-line);border-radius:30px}
@@ -839,11 +839,11 @@
 
 <section class="p-hero">
   <div class="wrap">
-    <h1 class="reveal">AIR Design System as shared infrastructure for agentic workflows</h1>
-    <p class="tagline reveal">Feb 2026 — Now</p>
+    <h1>AIR Design System as shared infrastructure for agentic workflows</h1>
+    <p class="tagline">Feb 2026 — Now</p>
 
 
-    <div class="wf-pair reveal" aria-label="How our workflow changed, before and after">
+    <div class="wf-pair" aria-label="How our workflow changed, before and after">
       <figure class="wf wf--before">
         <figcaption>Before POD/ agentic workflow: linear, slower loop</figcaption>
         <div class="wf-scroll">
@@ -888,7 +888,7 @@
       </figure>
     </div>
 
-    <div class="p-intro reveal">
+    <div class="p-intro">
       <p>
         In Feb 2026 our team switched to a pod work model. Since then the
         build-to-ship cycle has been shrunk to days or a week at most.
@@ -906,7 +906,7 @@
         small decisions.
       </p>
     </div>
-    <div class="meta-strip reveal">
+    <div class="meta-strip">
       <div><div class="m-lbl">Role</div><div class="m-val">Product designer</div></div>
       <div><div class="m-lbl">Timeline</div><div class="m-val">Feb 2026 — Now</div></div>
       <div><div class="m-lbl">Team</div><div class="m-val">3 product managers, 9 engineers, members from business + marketing team</div></div>
@@ -918,7 +918,7 @@
 <!-- Impact -->
 <section id="background">
   <div class="wrap">
-    <div class="impact-cards reveal" aria-label="Project impact">
+    <div class="impact-cards" aria-label="Project impact">
       <div class="impact-card impact-card--a">
         <p class="k">4+</p>
         <p class="v">Teams adopting the design system: product, engineering, marketing and BD</p>
@@ -938,7 +938,7 @@
 <!-- Step 01 — Learning by doing -->
 <section id="step-01">
   <div class="wrap">
-    <article class="chap reveal">
+    <article class="chap">
       <header class="chap-head">
         <div class="chap-no">
           Step<b>01</b>
@@ -963,7 +963,7 @@
         </p>
       </div>
 
-      <figure class="figure token-flow reveal" aria-label="Figma and Storybook aligned into token JSON files, streamlined into one AIR Design System">
+      <figure class="figure token-flow" aria-label="Figma and Storybook aligned into token JSON files, streamlined into one AIR Design System">
         <img src="../assets/air-token-flow.png" width="957" height="494" alt="Figma (design system maintained by design) and Storybook (maintained by engineering) feed into token files motion.json, radius.json, spacing.json, color.json and typography.json, which form the AIR Design System maintained collaboratively on GitHub.">
       </figure>
       <p class="fig-caption">Fig. 01: Figma and Storybook aligned into one set of token JSON files, streamlined into one AIR Design System.</p>
@@ -974,7 +974,7 @@
 <!-- Step 02 — Principles + alignment -->
 <section id="step-02">
   <div class="wrap">
-    <article class="chap reveal">
+    <article class="chap">
       <header class="chap-head">
         <div class="chap-no">
           Step<b>02</b>
@@ -996,7 +996,7 @@
         </p>
       </div>
 
-      <div class="figure ds-figure reveal" aria-label="AIR Design System website">
+      <div class="figure ds-figure" aria-label="AIR Design System website">
         <div class="lp-bar">
           <span class="b"></span><span class="b"></span><span class="b"></span>
           <span class="url">air3-design.figma.site</span>
@@ -1007,7 +1007,7 @@
         </div>
       </div>
       <p class="fig-caption">Fig. 02: AIR Design System website</p>
-      <div class="fig-actions reveal">
+      <div class="fig-actions">
         <a class="fig-btn" href="https://air3-design.figma.site" target="_blank" rel="noopener">
           Visit the site
           <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1026,7 +1026,7 @@
      Hidden from the page; remove the hidden attribute and restore the nav link to bring it back. -->
 <section id="step-03" hidden>
   <div class="wrap">
-    <article class="chap reveal">
+    <article class="chap">
       <header class="chap-head">
         <div class="chap-no">
           Step<b>03</b>
@@ -1053,7 +1053,7 @@
       </div>
 
       <!-- Fig. 03 — Figma export: design repo as single source of truth -->
-      <div class="figure figma-shot reveal" aria-label="Design repo as single source of truth: Figma, Repo, Storybook, Showcase">
+      <div class="figure figma-shot" aria-label="Design repo as single source of truth: Figma, Repo, Storybook, Showcase">
         <img src="../fig-03.png" alt="Diagram: AI tools + Figma flow into the Repo via Code Connect + MCP; the Repo renders into Storybook and the Showcase site." />
       </div>
       <p class="fig-caption">Fig. 03: Design repo as the single source of truth. Figma reads and writes through Code Connect; Storybook and the showcase site render from code so nothing drifts.</p>
@@ -1065,7 +1065,7 @@
 <!-- Step 04 — Repo architecture -->
 <section id="step-04">
   <div class="wrap">
-    <article class="chap reveal">
+    <article class="chap">
       <header class="chap-head">
         <div class="chap-no">
           Step<b>03</b>
@@ -1092,7 +1092,7 @@
         </p>
       </div>
 
-      <div class="figure branch reveal" aria-label="Repo structure: a branching diagram of folders and files">
+      <div class="figure branch" aria-label="Repo structure: a branching diagram of folders and files">
         <svg class="btree" id="btree" viewBox="0 0 760 640" role="img" aria-hidden="true">
 
           <!-- ROOT -->
@@ -1175,7 +1175,7 @@
 <!-- Step 05 — Adoption & reflection -->
 <section id="step-05">
   <div class="wrap">
-    <article class="chap reveal">
+    <article class="chap">
       <header class="chap-head">
         <div class="chap-no">
           Step<b>04</b>
@@ -1184,16 +1184,18 @@
         <h3>4. Adoption is the real test</h3>
       </header>
       <div class="chap-body">
+        <p>The AIR Design System is maintained through an iterative design process.</p>
         <p>
-          Once the system shipped, the clearest signal came from adoption.
-          Designers, PMs, engineers and BD each picked it up in a different
-          way, showing where the system was working and what needed to improve
-          next.
+          Turns out the use cases are more diversified than what I expected:
+          PMs, project director, and even marketing and BD team have been
+          actively adopting it for shipping POCs. The outputs and their
+          workflows are able to reveal where the system is working, and what
+          needs to improve next.
         </p>
       </div>
 
 
-      <div class="audience-list reveal">
+      <div class="audience-list">
         <div class="row">
           <div class="lbl">For me, as a designer</div>
           <div class="body">
@@ -1209,7 +1211,7 @@
                 For larger flows, I use the repo where it helps most: turning
                 ideas into reviewable product directions while holding the line
                 on UX quality.
-                <div class="video-pair reveal">
+                <div class="video-pair">
                   <div class="vcell">
                     <figure class="figure video">
                       <video autoplay muted loop playsinline preload="metadata">
@@ -1227,7 +1229,7 @@
                     <p class="fig-caption">Fig. 04b: Page slide. UI components that appear in the same position across pages are treated as a static overlay and are not affected by the slide transition.</p>
                   </div>
                 </div>
-                <div class="video-pair wide-demo reveal">
+                <div class="video-pair wide-demo">
                   <div class="vcell">
                     <figure class="figure video wide">
                       <video autoplay muted loop playsinline preload="metadata">
@@ -1251,7 +1253,7 @@
                 but how it should render and behave: rules, edge cases and
                 transitions. Being explicit gives agents the same context a
                 designer would have.
-                <div class="figure figma-shot flush reveal" aria-label="AIR Modals (desktop): design specifications page">
+                <div class="figure figma-shot flush" aria-label="AIR Modals (desktop): design specifications page">
                   <img src="../air-modals-spec.png" alt="AIR design system spec page for modals (desktop): two modal mockups (account recovery menu, recover my account flow) on the left and rule cards (desktop rules, general spacing, transition scope) on the right." />
                 </div>
                 <p class="fig-caption">Fig. 06: Design spec for modals, with explicit rules on width, height, motion behaviour…. written for both designers and agents to render the component identically.</p>
@@ -1271,7 +1273,7 @@
                 whether an interaction feels right and whether the whole thing
                 holds together. We now ship more prototypes in a month than we
                 used to in a quarter.
-                <a class="figure reveal demo-wide" href="https://sso-poc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the AIR sign-up flow prototype in a new tab" style="display:block;aspect-ratio:auto;background:#0e0d0c;text-decoration:none">
+                <a class="figure demo-wide" href="https://sso-poc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the AIR sign-up flow prototype in a new tab" style="display:block;aspect-ratio:auto;background:#0e0d0c;text-decoration:none">
                   <video autoplay muted loop playsinline preload="metadata" style="width:100%;display:block;pointer-events:none">
                     <source src="../sso-prototype.mp4" type="video/mp4">
                   </video>
@@ -1316,7 +1318,7 @@
                 Pulled from the repo and deployed to Netlify, BD can review and
                 add new use cases when pitching to partners, without a design
                 ask or an engineering lift.
-                <div class="figure full reveal demo-wide" aria-label="Quick walkthrough of the AIR demo site">
+                <div class="figure full demo-wide" aria-label="Quick walkthrough of the AIR demo site">
                   <div class="lp-bar">
                     <span class="b"></span><span class="b"></span><span class="b"></span>
                     <span class="url">demo.air3.com / quick-walkthrough</span>
@@ -1346,7 +1348,7 @@
         </div>
       </div>
 
-      <div class="reflection reveal" id="reflection">
+      <div class="reflection" id="reflection">
         <div class="lbl">Reflection</div>
         <div class="body">
           <p>
@@ -1372,8 +1374,8 @@
 
 <section class="next-cta">
   <div class="wrap">
-    <p class="eyebrow reveal">Up next</p>
-    <a class="next-card reveal" href="air-kit.html" aria-label="Read AIR Kit case study">
+    <p class="eyebrow">Up next</p>
+    <a class="next-card" href="air-kit.html" aria-label="Read AIR Kit case study">
       <div class="next-thumb" style="background:#F2F2F2"><img src="../air-kit-screens.png" alt="AIR Kit identity and wallet UI screens" loading="lazy"></div>
       <div class="next-meta">
         <h2>Building AIR Kit: a reusable SDK for onboarding, credentials, and identity checks</h2>
@@ -1682,6 +1684,15 @@
     function fit(){ fr.style.transform='scale('+(st.clientWidth/1400)+')'; }
     fit();
     if(window.ResizeObserver){ new ResizeObserver(fit).observe(st); } else { window.addEventListener('resize',fit); }
+  })();
+</script>
+<script>
+  /* Before/After loops: shrink to fit narrow screens instead of scrolling sideways */
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.wf-scroll'));
+    function fit(){ boxes.forEach(function(b){ var l=b.querySelector('.wf-loop'); l.style.zoom=1;
+      var r=b.clientWidth/l.scrollWidth; l.style.zoom=r<1?r:1; }); }
+    fit(); window.addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
   })();
 </script>
 </body>
