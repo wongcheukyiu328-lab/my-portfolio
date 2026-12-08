@@ -809,6 +809,33 @@
   .scn-list .scn-dur{flex:none;font-size:13px;color:var(--muted,#6b6b6b);font-variant-numeric:tabular-nums}
   .audience-list .row .body ol.findings li .li-para{margin:28px 0 0}
   .audience-list .row .body ol.findings li .load-panel .figure.video{margin-top:0}
+  /* Fig. 09 — a markdown file shown as source */
+  .audience-list .row > *{min-width:0}
+  .figure.editor.md-file{aspect-ratio:auto;position:relative;min-width:0;max-width:100%}
+  .figure.editor.md-file .tab{position:static}
+  .figure.editor.md-file .tab .fn{white-space:nowrap}
+  .figure.editor.md-file .tab .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  @media (max-width:640px){.figure.editor.md-file .tab .who{display:none}}
+  .figure.editor.md-file .code{position:static;padding:22px 18px 24px 10px;font-size:12px;line-height:1.7;overflow-x:auto}
+  .figure.editor.md-file .mdr{display:flex;gap:12px}
+  .figure.editor.md-file .mdr > span:last-child{white-space:pre-wrap;min-width:0}
+  .figure.editor.md-file .mdr.tbl > span:last-child{white-space:pre}
+  .audience-list .row .body ol.findings li > .figure.editor.md-file{margin-top:20px}
+  /* light theme for the .md excerpt (GitHub-light style colours) */
+  .figure.editor.md-file{background:#fff;color:#1F2328;box-shadow:0 0 0 1px #E2E1E6}
+  .figure.editor.md-file .tab{background:#fff;border-bottom:1px solid #EAECEF;color:#6E7781}
+  .figure.editor.md-file .tab .fn{color:#1F2328}
+  .figure.editor.md-file .tab .tri{border-left-color:#8250DF}
+  .figure.editor.md-file .ln{color:#8C959F}
+  .figure.editor.md-file .h{color:#CF222E}
+  .figure.editor.md-file .c{color:#6E7781}
+  .figure.editor.md-file .k{color:#1F2328}
+  .figure.editor.md-file .n{color:#8250DF;font-weight:400}
+  .figure.editor.md-file .g{color:#1F2328}
+  .figure.editor.md-file .q{color:#953800}
+  .figure.editor.md-file .p{color:#8C959F}
+  .figure.editor.md-file .cd{color:#0550AE}
+  .figure.editor.md-file .st{color:#0A3069}
   /* Mobile: figures inside numbered findings break out of the 34px list indent */
   @media (max-width:800px){
     .audience-list .row .body ol.findings li > :is(.video-pair,.figure,.fig-caption,[role=tabpanel],.demo-wide-caption,.demo-wide-actions){
@@ -1361,7 +1388,7 @@
                     </div>
                   </div>
                   <ol class="crit-list"><li><span class="crit-num">1.</span>wording: confusing</li><li><span class="crit-num">2.</span>sloppy icons, use AIR set</li><li><span class="crit-num">3.</span>copy: “Deposit”</li><li><span class="crit-num">4.</span>wrong icon</li><li><span class="crit-num">5.</span>card cut off, no scroll hint</li><li><span class="crit-num">6.</span>a limit or a countdown?</li><li><span class="crit-num">7.</span>what is this?</li></ol>
-                  <figcaption class="fig-caption">Fig. 08: Design review of an AIR Wallet prototype: confusing wording, icons outside the design system and questionable layout.</figcaption>
+                  <figcaption class="fig-caption">Fig. 08: Design review of an AIR Wallet prototype</figcaption>
                 </figure>
               </li>
               <li>
@@ -1369,6 +1396,11 @@
                 decisions.</b> What used to live only in a PRD now lives
                 alongside the design as a <code>pattern.md</code>, embedding
                 rules directly into the work being built.
+
+                <figure class="figure editor md-file">
+                  <div class="code"><div class="mdr"><span class="ln">1</span><span class="h"># Credential verification — Product principles</span></div><div class="mdr"><span class="ln">2</span><span class="c">&lt;!-- excerpt: 3 of 7 rules --&gt;</span></div><div class="mdr"><span class="ln">3</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">4</span><span class="h">## 2. Maximum 5 schemas per verification</span></div><div class="mdr"><span class="ln">5</span><span class="">A verifier may request <span class="n">**at most 5 schemas or question sets**</span> in a single verification flow. If a verifier&#x27;s requirements exceed this, they must be split into separate verification requests.</span></div><div class="mdr"><span class="ln">6</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">7</span><span class="c">This constraint keeps the consent screen scannable and prevents decision fatigue.</span></div><div class="mdr"><span class="ln">8</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">9</span><span class="h">## 3. Natural language naming</span></div><div class="mdr"><span class="ln">10</span><span class="">Schema names and question set labels must be written in <span class="n">**plain, natural sentences**</span>. Avoid technical jargon, internal identifiers, or protocol-level naming.</span></div><div class="mdr"><span class="ln">11</span><span class="">&nbsp;</span></div><div class="mdr tbl"><span class="ln">12</span><span class="k"><span class="p">|</span> Don&#x27;t                       <span class="p">|</span> Do                       <span class="p">|</span></span></div><div class="mdr tbl"><span class="ln">13</span><span class="k"><span class="p">|</span><span class="p">-----------------------------</span><span class="p">|</span><span class="p">--------------------------</span><span class="p">|</span></span></div><div class="mdr tbl"><span class="ln">14</span><span class="k"><span class="p">|</span> <span class="cd">`KYC_AML_Basic_v2`</span>          <span class="p">|</span> <span class="st">&quot;Your identity details&quot;</span>  <span class="p">|</span></span></div><div class="mdr tbl"><span class="ln">15</span><span class="k"><span class="p">|</span> <span class="cd">`proof-of-address`</span>          <span class="p">|</span> <span class="st">&quot;Your home address&quot;</span>      <span class="p">|</span></span></div><div class="mdr tbl"><span class="ln">16</span><span class="k"><span class="p">|</span> <span class="cd">`accredited-investor-check`</span> <span class="p">|</span> <span class="st">&quot;Investment eligibility&quot;</span> <span class="p">|</span></span></div><div class="mdr"><span class="ln">17</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">18</span><span class="h">## 6. AIR privacy disclaimer</span></div><div class="mdr"><span class="ln">19</span><span class="">Every verification flow must include the AIR trust disclaimer:</span></div><div class="mdr"><span class="ln">20</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">21</span><span class="g"><span class="q">&gt;</span> <span class="n">**AIR only verifies what matters and never reveals your full details.**</span></span></div><div class="mdr"><span class="ln">22</span><span class="">&nbsp;</span></div><div class="mdr"><span class="ln">23</span><span class="">In <span class="n">**full-disclosure**</span> situations, the disclaimer must be adjusted to reflect the actual scope of data shared. Never use the &quot;never reveals&quot; copy when full disclosure is happening.</span></div></div>
+                </figure>
+                <p class="fig-caption">Fig. 09: Example from verification-principles.md</p>
               </li>
             </ol>
           </div>
@@ -1414,7 +1446,7 @@
                     </video>
                   </div>
                 </div>
-                <p class="fig-caption demo-wide-caption">Fig. 09: a quick walkthrough of the BD demo site. Pulled from the design repo, deployable end-to-end without engineering lift.</p>
+                <p class="fig-caption demo-wide-caption">Fig. 10: a quick walkthrough of the BD demo site. Pulled from the design repo, deployable end-to-end without engineering lift.</p>
                 <div class="fig-actions demo-wide-actions">
                   <a class="fig-btn" href="https://demo.air3.com/quick-walkthrough" target="_blank" rel="noopener noreferrer">
                     View demo
