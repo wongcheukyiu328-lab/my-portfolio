@@ -811,17 +811,20 @@
   .audience-list .row .body ol.findings li > .crit{position:relative;margin:28px 0 0 -34px;width:calc(100% + 34px)}
   .crit .fig-caption{margin-left:0;width:auto}
   .crit-stage{position:relative;background:#fff;border-radius:32px;overflow:visible}
-  .crit-stage img{display:block;width:100%;height:auto;border-radius:32px}
+  .crit-stage img{display:block;width:100%;height:auto}
+  /* phone shown at 75% of the column so the figure isn't too tall; white space around it */
+  .crit-shot{position:relative;width:75%;margin:0 auto}
   .crit-pins{position:absolute;inset:0;pointer-events:none}
-  .crit-pin{position:absolute;display:grid;place-items:center;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#000;color:#fff;font:600 12px/1 var(--f-sans);font-style:normal}
-  .crit-notes{position:absolute;top:0;bottom:0;left:calc(100% + 34px);width:360px}
+  .crit-pin{position:absolute;display:grid;place-items:center;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#000;color:#fff;font:600 11px/1 var(--f-sans);font-style:normal}
+  .crit-notes{position:absolute;top:0;bottom:0;left:calc(116.67% + 34px);width:360px}
   .crit-note{position:absolute;left:0;display:flex;align-items:baseline;gap:8px;transform:translateY(-50%);font:26px/1 'Reenie Beanie',cursive;color:#C8325A;white-space:nowrap}
   .crit .crit-num{font-weight:400;color:inherit;flex:none;min-width:14px}
   .crit-list{display:none}
   /* Not enough room beside the column: number the circles, list the notes under the image */
   @media (max-width:1359px){
     .crit-notes{display:none}
-    .crit-pin{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px}
+    .crit-shot{width:85%}
+    .crit-pin{width:16px;height:16px;margin:-8px 0 0 -8px;font-size:10px}
     .audience-list .row .body ol.findings li .crit-list{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;padding:0;list-style:none}
     .audience-list .row .body ol.findings li .crit-list li{display:flex;align-items:baseline;gap:8px;padding:0;counter-increment:none;color:#C8325A;font:22px/1.2 'Reenie Beanie',cursive}
     .audience-list .row .body ol.findings li .crit-list li::before{content:none}
@@ -1330,9 +1333,11 @@
                 <p class="fig-caption demo-wide-caption">Fig. 07: A live AIR sign-up flow prototype — the kind of artefact that now replaces a written PRD for direction calls. <a href="https://sso-poc-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--air-blue);text-decoration:underline;text-underline-offset:2px">Open the prototype →</a></p>
                 <figure class="crit">
                   <div class="crit-stage">
-                    <img src="../air-wallet-review-base.webp" width="520" height="920" loading="lazy" alt="AIR Wallet home screen from a PM prototype, with numbered markers on confusing wording, icons that are not from the AIR set, and a card cut off at the edge.">
-                    <div class="crit-pins" aria-hidden="true"><span class="crit-pin" style="left:61.32%;top:30.97%">1</span><span class="crit-pin" style="left:33.67%;top:46.90%">1</span><span class="crit-pin" style="left:52.69%;top:34.42%">2</span><span class="crit-pin" style="left:73.27%;top:34.42%">2</span><span class="crit-pin" style="left:38.21%;top:38.55%">3</span><span class="crit-pin" style="left:60.29%;top:50.64%">4</span><span class="crit-pin" style="left:17.60%;top:78.99%">4</span><span class="crit-pin" style="left:86.44%;top:55.86%">5</span><span class="crit-pin" style="left:75.10%;top:61.57%">6</span><span class="crit-pin" style="left:33.75%;top:61.57%">7</span><span class="crit-pin" style="left:63.20%;top:74.86%">7</span></div>
-                    <div class="crit-notes" aria-hidden="true"><span class="crit-note" style="top:30.217%"><span class="crit-num">1.</span>wording: confusing</span><span class="crit-note" style="top:34.565%"><span class="crit-num">2.</span>sloppy icons, use AIR set</span><span class="crit-note" style="top:38.913%"><span class="crit-num">3.</span>copy: “Deposit”</span><span class="crit-note" style="top:50.652%"><span class="crit-num">4.</span>wrong icon</span><span class="crit-note" style="top:55.652%"><span class="crit-num">5.</span>card cut off, no scroll hint</span><span class="crit-note" style="top:60.435%"><span class="crit-num">6.</span>a limit or a countdown?</span><span class="crit-note" style="top:65.217%"><span class="crit-num">7.</span>what is this?</span></div>
+                    <div class="crit-shot">
+                      <img src="../air-wallet-review-base.webp" width="520" height="920" loading="lazy" alt="AIR Wallet home screen from a PM prototype, with numbered markers on confusing wording, icons that are not from the AIR set, and a card cut off at the edge.">
+                      <div class="crit-pins" aria-hidden="true"><span class="crit-pin" style="left:62.28%;top:30.97%">1</span><span class="crit-pin" style="left:34.63%;top:46.90%">1</span><span class="crit-pin" style="left:52.69%;top:34.42%">2</span><span class="crit-pin" style="left:73.27%;top:34.42%">2</span><span class="crit-pin" style="left:38.02%;top:38.55%">3</span><span class="crit-pin" style="left:60.29%;top:50.64%">4</span><span class="crit-pin" style="left:17.60%;top:78.99%">4</span><span class="crit-pin" style="left:86.44%;top:55.86%">5</span><span class="crit-pin" style="left:76.06%;top:61.57%">6</span><span class="crit-pin" style="left:34.71%;top:61.57%">7</span><span class="crit-pin" style="left:64.16%;top:74.86%">7</span></div>
+                      <div class="crit-notes" aria-hidden="true"><span class="crit-note" style="top:30.217%"><span class="crit-num">1.</span>wording: confusing</span><span class="crit-note" style="top:34.565%"><span class="crit-num">2.</span>sloppy icons, use AIR set</span><span class="crit-note" style="top:38.913%"><span class="crit-num">3.</span>copy: “Deposit”</span><span class="crit-note" style="top:50.652%"><span class="crit-num">4.</span>wrong icon</span><span class="crit-note" style="top:55.652%"><span class="crit-num">5.</span>card cut off, no scroll hint</span><span class="crit-note" style="top:60.435%"><span class="crit-num">6.</span>a limit or a countdown?</span><span class="crit-note" style="top:65.217%"><span class="crit-num">7.</span>what is this?</span></div>
+                    </div>
                   </div>
                   <ol class="crit-list"><li><span class="crit-num">1.</span>wording: confusing</li><li><span class="crit-num">2.</span>sloppy icons, use AIR set</li><li><span class="crit-num">3.</span>copy: “Deposit”</li><li><span class="crit-num">4.</span>wrong icon</li><li><span class="crit-num">5.</span>card cut off, no scroll hint</li><li><span class="crit-num">6.</span>a limit or a countdown?</li><li><span class="crit-num">7.</span>what is this?</li></ol>
                   <figcaption class="fig-caption">Fig. 08: Design review of an AIR Wallet prototype: confusing wording, icons outside the design system and questionable layout.</figcaption>
