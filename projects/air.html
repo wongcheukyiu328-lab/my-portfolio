@@ -423,6 +423,8 @@
   .figure.ds-figure.demo-site .lp-scroll.ds-stage{aspect-ratio:1120/780;background:#fff}
   .figure .ds-stage iframe.ds-live.demo-live{width:1120px;height:780px;background:#fff}
   .audience-list .row .body ol.findings li > .fig-actions{margin-left:-34px}
+  /* more air after a point that ends in a figure or button, before the next point */
+  .audience-list .row .body ol.findings > li:has(.figure,.crit,.video-pair,.fig-actions,.scn-list) + li{margin-top:26px}
   /* Fig. 02 live landing, rendered at desktop width and scaled to fit (view only) */
   .figure.ds-figure{aspect-ratio:auto;padding-top:38px}
   .figure.ds-figure .lp-scroll.ds-stage{position:relative;top:auto;left:auto;right:auto;bottom:auto;
