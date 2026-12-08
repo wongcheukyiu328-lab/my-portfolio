@@ -420,7 +420,8 @@
   }
   .figure.token-flow{aspect-ratio:auto;background:none;border-radius:0;margin:40px 0 12px}
   .figure.token-flow img{display:block;width:100%;height:auto}
-  .figure.ds-figure.demo-site .lp-scroll.ds-stage{aspect-ratio:1280/800;background:#fff}
+  .figure.ds-figure.demo-site .lp-scroll.ds-stage{aspect-ratio:1120/780;background:#fff}
+  .figure .ds-stage iframe.ds-live.demo-live{width:1120px;height:780px;background:#fff}
   .audience-list .row .body ol.findings li > .fig-actions{margin-left:-34px}
   /* Fig. 02 live landing, rendered at desktop width and scaled to fit (view only) */
   .figure.ds-figure{aspect-ratio:auto;padding-top:38px}
@@ -1425,6 +1426,7 @@
                   </div>
                   <div class="lp-scroll ds-stage">
                     <img class="ds-landing" src="../assets/air-demo-site.webp" loading="lazy" alt="demo.air3.com: Discover AIR Kit product capabilities, with four cards for user onboarding, data monetization, agentic commerce and wallets &amp; payments, each linking to showcase demos.">
+                    <iframe class="ds-live demo-live" src="https://demo.air3.com/" data-w="1120" title="AIR Kit demo site, overview page" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
                   </div>
                 </div>
                 <p class="fig-caption">Fig. 10: AIR Kit demo site</p>
@@ -1843,11 +1845,14 @@
 </script>
 <script>
   (function(){
-    var st=document.querySelector('.ds-stage'), fr=st&&st.querySelector('.ds-live');
-    if(!fr) return;
-    function fit(){ fr.style.transform='scale('+(st.clientWidth/1400)+')'; }
-    fit();
-    if(window.ResizeObserver){ new ResizeObserver(fit).observe(st); } else { window.addEventListener('resize',fit); }
+    /* Live site embeds (Fig. 02, Fig. 10): render at desktop width, scale to fit the column */
+    [].forEach.call(document.querySelectorAll('.ds-stage'),function(st){
+      var fr=st.querySelector('.ds-live'); if(!fr) return;
+      var w=parseInt(fr.getAttribute('data-w')||'1400',10);
+      function fit(){ fr.style.transform='scale('+(st.clientWidth/w)+')'; }
+      fit();
+      if(window.ResizeObserver){ new ResizeObserver(fit).observe(st); } else { window.addEventListener('resize',fit); }
+    });
   })();
 </script>
 <script>
