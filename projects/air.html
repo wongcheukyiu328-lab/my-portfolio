@@ -910,21 +910,22 @@
 <!-- LHS scroll-spy section nav -->
 <aside class="page-nav" id="pageNav" aria-label="On-page navigation">
   <ol>
+    <li><a href="#background" data-spy>Background</a></li>
     <li class="grp">
-      <a href="#step-01" data-spy>Design process</a>
+      <a href="#step-01" data-spy>About AIR Design System</a>
       <ol class="sub">
-        <li><a href="#step-01" data-spy>Step 1 · Foundations</a></li>
-        <li><a href="#step-02" data-spy>Step 2 · Principles</a></li>
+        <li><a href="#step-01" data-spy>1. Design foundation</a></li>
+        <li><a href="#step-02" data-spy>2. Shared principles</a></li>
         <!-- <li><a href="#step-03" data-spy>Step 3 · Workflow</a></li> (archived) -->
-        <li><a href="#step-04" data-spy>Step 3 · Repo</a></li>
+        <li><a href="#step-04" data-spy>3. Layered structure</a></li>
       </ol>
     </li>
-    <li><a href="#step-05" data-spy>Progress and impact</a></li>
-    <li><a href="#reflection" data-spy>Reflection</a></li>
+    <li><a href="#step-05" data-spy>Impact and result</a></li>
+    <li><a href="#reflection" data-spy>Final thoughts</a></li>
   </ol>
 </aside>
 
-<section class="p-hero">
+<section class="p-hero" id="background">
   <div class="wrap">
     <h1>AIR Design System as shared infrastructure for agentic workflows</h1>
     <p class="tagline">Feb 2026 — Now</p>
@@ -1521,21 +1522,6 @@
         </div>
       </div>
 
-      <div class="impact-cards" id="impact" aria-label="Project impact">
-        <div class="impact-card impact-card--a">
-          <p class="k">4+</p>
-          <p class="v">Teams adopting the design system: product, engineering, marketing and BD</p>
-        </div>
-        <div class="impact-card impact-card--b">
-          <p class="k">10+</p>
-          <p class="v">Features and demos shipped within 2.5 months, including single sign on, credential and wallet POC</p>
-        </div>
-        <div class="impact-card impact-card--c">
-          <p class="k">&gt;50%</p>
-          <p class="v">Fewer UI bugs per feature bug bash.</p>
-        </div>
-      </div>
-
       <div class="reflection" id="reflection">
         <div class="lbl">Reflection</div>
         <div class="body">
@@ -1764,7 +1750,7 @@
     const nav = document.getElementById('pageNav');
     if(!nav) return;
     const links = [...nav.querySelectorAll('a[data-spy]')];
-    // Map each href -> link element(s) (Step 01 appears twice — under "Design process" and as a sub-link)
+    // Map each href -> link element(s) (Step 01 appears twice — under "About AIR Design System" and as a sub-link)
     const targets = [...new Set(links.map(a => a.getAttribute('href')))]
       .map(href => ({ id: href.slice(1), el: document.getElementById(href.slice(1)) }))
       .filter(t => t.el);
