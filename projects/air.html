@@ -799,12 +799,23 @@
   .spec-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
   .spec-tabs button:focus-visible{outline:2px solid var(--air-blue,#41A7D7);outline-offset:2px}
   ol.findings li [role=tabpanel] > .figure.figma-shot{margin-top:0}
+  /* Loading scenarios: a vertical picker — long labels + durations read better as rows than as tabs */
+  .scn-list{display:flex;flex-direction:column;margin:20px 0 16px;background:#fff;border-radius:16px;padding:4px}
+  .scn-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:500 14px/20px var(--f-sans);color:var(--muted,#6b6b6b);background:none;border:0;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .scn-list button + button{margin-top:2px}
+  .scn-list button[aria-selected="true"]{background:rgba(0,37,54,.06);color:var(--ink)}
+  .scn-list button:hover{color:var(--ink)}
+  .scn-list button:focus-visible{outline:2px solid var(--air-blue,#41A7D7);outline-offset:-2px}
+  .scn-list .scn-dur{flex:none;font-size:13px;color:var(--muted,#6b6b6b);font-variant-numeric:tabular-nums}
+  .audience-list .row .body ol.findings li .li-para{margin:28px 0 0}
+  .audience-list .row .body ol.findings li .load-panel .figure.video{margin-top:0}
   /* Mobile: figures inside numbered findings break out of the 34px list indent */
   @media (max-width:800px){
     .audience-list .row .body ol.findings li > :is(.video-pair,.figure,.fig-caption,[role=tabpanel],.demo-wide-caption,.demo-wide-actions){
       margin-left:-34px;width:calc(100% + 34px);
     }
     .audience-list .row .body ol.findings li > .spec-tabs{margin-left:-34px}
+    .audience-list .row .body ol.findings li > .scn-list{margin-left:-34px;width:calc(100% + 34px)}
   }
   /* Fig. 08 — handwritten design review (notes live on the page, not in the image) */
   @font-face{font-family:'Reenie Beanie';src:url(../assets/reenie-beanie-latin-400.woff2) format('woff2');font-display:swap}
@@ -1275,39 +1286,48 @@
                   </div>
                   <p class="fig-caption">Fig. 06a: Design spec for modals (mobile), with explicit rules on the full-page surface, spacing and sticky bottom actions, written for both designers and agents to render the component identically.</p>
                 </div>
-                <div class="video-pair">
-                  <div class="vcell">
-                    <figure class="figure video" style="aspect-ratio:1200/1102">
-                      <video autoplay muted loop playsinline preload="metadata">
-                        <source src="../fig-04-loading-other-browser.mp4" type="video/mp4">
-                      </video>
-                    </figure>
-                    <p class="fig-caption">Fig. 06b: Loading pattern — Continue action in other browser (long loading).</p>
-                  </div>
-                  <div class="vcell">
-                    <figure class="figure video" style="aspect-ratio:1200/1102">
-                      <video autoplay muted loop playsinline preload="metadata">
-                        <source src="../fig-04-loading-credentials.mp4" type="video/mp4">
-                      </video>
-                    </figure>
-                    <p class="fig-caption">Fig. 06c: Loading pattern — Issuing / verifying credentials (~10 seconds).</p>
-                  </div>
-                  <div class="vcell">
-                    <figure class="figure video" style="aspect-ratio:1200/1102">
-                      <video autoplay muted loop playsinline preload="metadata">
-                        <source src="../fig-04-loading-redirect.mp4" type="video/mp4">
-                      </video>
-                    </figure>
-                    <p class="fig-caption">Fig. 06d: Loading pattern — Redirect to a 3rd party site (~2 seconds).</p>
-                  </div>
-                  <div class="vcell">
-                    <figure class="figure video" style="aspect-ratio:1200/1102">
-                      <video autoplay muted loop playsinline preload="metadata">
-                        <source src="../fig-04-loading-short.mp4" type="video/mp4">
-                      </video>
-                    </figure>
-                    <p class="fig-caption">Fig. 06e: Loading pattern — Short loading with UI components (1–2 seconds).</p>
-                  </div>
+                <p class="li-para">
+                  Previously the team was unsure how to handle loading
+                  scenarios. Now the patterns and guidelines live in the design
+                  system, so agents pick the right one and explain why.
+                </p>
+                <div class="scn-list" role="tablist" aria-label="Loading scenarios" aria-orientation="vertical">
+                  <button type="button" role="tab" aria-selected="true" aria-controls="load-other-browser" id="tab-load-other-browser"><span>Continue in another browser</span><span class="scn-dur">Long</span></button>
+                  <button type="button" role="tab" aria-selected="false" aria-controls="load-credentials" id="tab-load-credentials" tabindex="-1"><span>Verifying credentials</span><span class="scn-dur">~10 s</span></button>
+                  <button type="button" role="tab" aria-selected="false" aria-controls="load-redirect" id="tab-load-redirect" tabindex="-1"><span>Redirect to another page</span><span class="scn-dur">~2 s</span></button>
+                  <button type="button" role="tab" aria-selected="false" aria-controls="load-short" id="tab-load-short" tabindex="-1"><span>Short loading within component</span><span class="scn-dur">1–2 s</span></button>
+                </div>
+                <div id="load-other-browser" role="tabpanel" aria-labelledby="tab-load-other-browser" class="load-panel">
+                  <figure class="figure video" style="aspect-ratio:1200/1102">
+                    <video autoplay muted loop playsinline preload="metadata">
+                      <source src="../fig-04-loading-other-browser.mp4" type="video/mp4">
+                    </video>
+                  </figure>
+                  <p class="fig-caption">Fig. 06b: Loading pattern — Continue in another browser (long loading).</p>
+                </div>
+                <div id="load-credentials" role="tabpanel" aria-labelledby="tab-load-credentials" class="load-panel" hidden>
+                  <figure class="figure video" style="aspect-ratio:1200/1102">
+                    <video autoplay muted loop playsinline preload="metadata">
+                      <source src="../fig-04-loading-credentials.mp4" type="video/mp4">
+                    </video>
+                  </figure>
+                  <p class="fig-caption">Fig. 06c: Loading pattern — Verifying credentials (~10 seconds).</p>
+                </div>
+                <div id="load-redirect" role="tabpanel" aria-labelledby="tab-load-redirect" class="load-panel" hidden>
+                  <figure class="figure video" style="aspect-ratio:1200/1102">
+                    <video autoplay muted loop playsinline preload="metadata">
+                      <source src="../fig-04-loading-redirect.mp4" type="video/mp4">
+                    </video>
+                  </figure>
+                  <p class="fig-caption">Fig. 06d: Loading pattern — Redirect to another page (~2 seconds).</p>
+                </div>
+                <div id="load-short" role="tabpanel" aria-labelledby="tab-load-short" class="load-panel" hidden>
+                  <figure class="figure video" style="aspect-ratio:1200/1102">
+                    <video autoplay muted loop playsinline preload="metadata">
+                      <source src="../fig-04-loading-short.mp4" type="video/mp4">
+                    </video>
+                  </figure>
+                  <p class="fig-caption">Fig. 06e: Loading pattern — Short loading within component (1–2 seconds).</p>
                 </div>
               </li>
             </ol>
@@ -1774,14 +1794,14 @@
   })();
 </script>
 <script>
-  /* Modal spec tabs */
-  (function(){
-    var tabs=[].slice.call(document.querySelectorAll('.spec-tabs [role=tab]'));
+  /* Tabs (modal spec, loading patterns): each tablist switches its own panels */
+  [].forEach.call(document.querySelectorAll('.spec-tabs[role=tablist],.scn-list[role=tablist]'),function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
     function pick(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
       document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
     tabs.forEach(function(t,i){ t.addEventListener('click',function(){pick(t)});
-      t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); }}); });
-  })();
+      t.addEventListener('keydown',function(e){ var nx=e.key==='ArrowRight'||e.key==='ArrowDown', pv=e.key==='ArrowLeft'||e.key==='ArrowUp'; if(nx||pv){ e.preventDefault(); var n=tabs[(i+(nx?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); }}); });
+  });
 </script>
 </body>
 </html>
