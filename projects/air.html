@@ -837,12 +837,13 @@
   .figure.editor.md-file .cd{color:#0550AE}
   .figure.editor.md-file .st{color:#0A3069}
   /* Mobile: figures inside numbered findings break out of the 34px list indent */
+  /* Figures, captions, tabs and pickers inside numbered findings span the full column (left edge = column edge), on every screen size */
+  .audience-list .row .body ol.findings li > :is(.video-pair,.figure,.fig-caption,[role=tabpanel],.demo-wide-caption,.demo-wide-actions){
+    margin-left:-34px;width:calc(100% + 34px);
+  }
+  .audience-list .row .body ol.findings li > .spec-tabs{margin-left:-34px}
+  .audience-list .row .body ol.findings li > .scn-list{margin-left:-34px;width:calc(100% + 34px)}
   @media (max-width:800px){
-    .audience-list .row .body ol.findings li > :is(.video-pair,.figure,.fig-caption,[role=tabpanel],.demo-wide-caption,.demo-wide-actions){
-      margin-left:-34px;width:calc(100% + 34px);
-    }
-    .audience-list .row .body ol.findings li > .spec-tabs{margin-left:-34px}
-    .audience-list .row .body ol.findings li > .scn-list{margin-left:-34px;width:calc(100% + 34px)}
     .audience-list .row .body ol.findings li > .li-para{margin-left:-34px}
   }
   /* Fig. 08 — handwritten design review (notes live on the page, not in the image) */
