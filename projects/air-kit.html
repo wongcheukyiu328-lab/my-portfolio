@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Linotte:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500&family=Inter:wght@400..700&family=Inter+Tight:wght@500;600;700&family=Linotte:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -716,6 +716,24 @@
   /* Small grey labels and eyebrows in the body font (Inter) */
   .meta-strip .m-lbl,.two-col .col .m-lbl,.audience-list .row .lbl,.reflection .lbl,.sec-label,
   .stats-block .stats-label,.stat .lbl,.example-stat__lbl,.next-cta .eyebrow,.eyebrow{font-family:var(--f-sans)}
+
+  /* ===== Type system aligned with the AIR Design System case study =====
+     Body: Inter 460, 14px / 20px, -0.09px. Labels: 12px. Headings: General Sans 16px / 600. */
+  body{font-weight:460;font-size:14px;line-height:1.4286;letter-spacing:-0.09px}
+  .p-hero .lede,.lede-2,.problem-card p,section .m-tab.is-active .m-tab-desc,.approach-block p,.example-desc,.example-stat__sub,
+  .live-demo__note,.design-preview__sub,section .body > p{
+    font-family:var(--f-sans);font-weight:460;font-size:14px;line-height:20px;letter-spacing:-0.09px;color:var(--ink-2)
+  }
+  .p-hero .lede{margin-bottom:12px}
+  .p-hero .tagline,.sec-label,.eyebrow{font-size:12px;line-height:1.4286}
+  .meta-strip .m-lbl{font-size:14px;line-height:20px}
+  .meta-strip .m-val{font-size:14px;line-height:20px;font-weight:460;letter-spacing:-0.09px}
+  section .problem-group .group-label,section .m-tab .m-tab-title,.example-name,.design-preview__title{
+    font-family:'General Sans',var(--f-display),system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.2;letter-spacing:-0.02em
+  }
+  .problem-card h3{font-family:var(--f-sans);font-size:14px;line-height:20px;font-weight:600;letter-spacing:-0.09px}
+  .approach-block h4{line-height:1.2}
+  .example-stat{font-size:14px;line-height:20px}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
