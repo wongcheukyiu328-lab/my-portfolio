@@ -2573,8 +2573,10 @@
   @media (min-width:1024px){
     .life{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:0 !important;padding-bottom:clamp(48px,8vh,96px)}
     .life-text{display:flex;flex-direction:column;justify-content:space-between;
-      position:sticky !important;top:0 !important;height:100vh;height:100dvh;box-sizing:border-box;
-      padding:clamp(88px,12vh,120px) clamp(24px,3vw,56px) clamp(32px,6vh,64px) var(--pad) !important}
+      position:sticky !important;top:clamp(88px,12vh,120px) !important;
+      height:calc(100vh - clamp(88px,12vh,120px));height:calc(100dvh - clamp(88px,12vh,120px));box-sizing:border-box;
+      padding:0 clamp(24px,3vw,56px) clamp(32px,6vh,64px) var(--pad) !important}
+    .life-text .life-p{margin-top:-.35em}  /* optical: cap height lines up with the media's top edge */
     .life-mtext{display:none}
     .life-media{gap:24px;padding-right:clamp(24px,3vw,56px)}
     .life-media .life-frame{margin-right:0 !important}
@@ -2803,7 +2805,7 @@
   <div class="life-text">
     <p class="life-p">Outside of work, I share my latest toy collection on Instagram
         <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p>
-    <p class="life-p">I also keep a running routine and will be joining the Standard Chartered half marathon in Jan 2027. By the way, this is my doooooog Bagel Jai, a long-haired dachshund.</p>
+    <p class="life-p">I also keep a running routine and will be joining the Standard Chartered half marathon in Jan 2027. P.S. I have a doooooog Bagel Jai, a long-haired dachshund.</p>
   </div>
   <div class="life-media">
     <div class="life-mtext"><p class="life-p">Outside of work, I share my latest toy collection on Instagram
@@ -2812,7 +2814,7 @@
       <video src="assets/omocha-1.mp4" poster="assets/omocha-1.jpg" muted playsinline preload="auto"></video>
       <video src="assets/omocha-2.mp4" poster="assets/omocha-2.jpg" muted playsinline preload="auto"></video>
     </figure>
-    <div class="life-mtext"><p class="life-p">I also keep a running routine and will be joining the Standard Chartered half marathon in Jan 2027. By the way, this is my doooooog Bagel Jai, a long-haired dachshund.</p></div>
+    <div class="life-mtext"><p class="life-p">I also keep a running routine and will be joining the Standard Chartered half marathon in Jan 2027. P.S. I have a doooooog Bagel Jai, a long-haired dachshund.</p></div>
     <figure class="life-frame life-frame--strava" id="stravaFrame">
       <iframe class="strava-widget" title="My latest runs on Strava" height="454" width="300" frameborder="0" allowtransparency="true" scrolling="no" loading="lazy"
         src="https://www.strava.com/athletes/101981136/latest-rides/9b50d0901e5f8c0dc549fd238f6caf5439dd7c19"></iframe>
