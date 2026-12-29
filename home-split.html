@@ -2508,14 +2508,13 @@
   @media (hover:hover) and (pointer:fine) and (min-width:1024px){
     .split > .work .proj-card{position:relative}
     .split > .work .proj-meta{
-      position:absolute;left:20px;bottom:20px;max-width:calc(100% - 40px);
-      padding:14px 18px;border-radius:20px;
-      background:rgba(255,255,255,.86);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-      box-shadow:0 6px 20px rgba(14,13,12,.10);
-      opacity:0;transform:translateY(8px);pointer-events:none;
+      position:absolute;left:0;top:calc(100% + 12px);right:0;
+      opacity:0;transform:translateY(-4px);pointer-events:none;
       transition:opacity .25s var(--ease),transform .3s var(--ease);
     }
+    /* Room under each graphic for the caption to appear in */
+    .split > .work .proj-col{gap:96px}
+    .split > .work .proj-grid{row-gap:96px}
     .split > .work .proj-meta h3{margin:0}
     .split > .work .proj-meta p{margin-top:4px}
     .split > .work .proj-card:hover .proj-meta,
