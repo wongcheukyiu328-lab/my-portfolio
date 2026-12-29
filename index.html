@@ -2152,6 +2152,29 @@
     .proj-col{gap:48px}
   }
 
+
+  /* ===== Homepage fits one screen on desktop (no scroll needed) =====
+     Sizes scale with viewport height as well as width, so the full bio,
+     postscript and clock fit on common laptop and desktop screens. */
+  @media (min-width:721px){
+    .hero.hero-scroll{height:auto;min-height:100vh;min-height:100dvh}
+    html.role-detail-open .hero.hero-scroll{height:auto}
+    .hero.hero-scroll .hero-stage{
+      position:relative;min-height:100vh;min-height:100dvh;align-items:center;
+      padding-top:clamp(80px,11vh,110px);padding-bottom:clamp(20px,4vh,40px);
+    }
+    .bio-scroll{font-size:clamp(19px,min(2.6vw,3.7vh),34px);line-height:1.75}
+    .bio-scroll .inline-avatar{width:2em;height:2em}
+    .hero-eyes{gap:clamp(10px,1.8vh,18px);margin-bottom:clamp(12px,3vh,32px)}
+    .hero-eyes .eye{width:clamp(52px,10vh,96px);height:clamp(52px,10vh,96px)}
+    .hero-eyes .pupil{width:clamp(18px,3.5vh,34px);height:clamp(18px,3.5vh,34px)}
+    .bio-scroll.bio-postscript{margin-top:.9em}
+    /* Frame width follows the font size (920px at 34px = 27em), so smaller
+       screens shrink the whole block instead of fitting more words per line */
+    .hero.hero-scroll .hero-centered{max-width:none}
+    .hero.hero-scroll .bio-scroll{max-width:27em}
+    .bio-clock{margin-top:clamp(12px,3vh,2.2em)}
+  }
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2340,37 +2363,22 @@
       return;
     }
 
-    let raf = 0;
-    const update = ()=>{
-      raf = 0;
-      const rect = section.getBoundingClientRect();
-      const scrollable = section.offsetHeight - window.innerHeight;
-      if(scrollable <= 0){
-        // Hero is collapsed — only the .always-on first sentence is lit
-        // (its CSS keeps it ink). All other .hl sentences stay faded.
-        spans.forEach(s=> s.classList.remove('active'));
-        return;
-      }
-      let progress = -rect.top / scrollable;
-      progress = Math.max(0, Math.min(1, progress));
-      // Pad start (give the user a beat before highlights begin)
-      // and end (so the last span is fully on before the section leaves).
-      const padded = Math.max(0, Math.min(1, (progress - 0.05) / 0.85));
-      // Use ceil so the FIRST scroll tick already lights the next sentence —
-      // (always-on first sentence is index 0, so subsequent sentences reveal
-      //  as you scroll, sentence by sentence).
-      const activeIdx = Math.min(spans.length - 1,
-        Math.max(0, Math.ceil(padded * (spans.length - 1))));
-      spans.forEach((s,i)=> s.classList.toggle('active', i <= activeIdx));
+    // Desktop: the whole hero fits in one screen, so instead of scroll-driven
+    // highlights the sentences light up one by one on load.
+    const light = ()=>{
+      spans.forEach((s,i)=>{
+        if(s.classList.contains('active')) return;
+        setTimeout(()=> s.classList.add('active'), 500 + i*650);
+      });
     };
-    const onScroll = ()=>{ if(!raf) raf = requestAnimationFrame(update); };
-    window.addEventListener('scroll', onScroll, {passive:true});
-    window.addEventListener('resize', onScroll);
-    // Fire once on load and again after fonts/layout settle so initial state
-    // matches actual scroll position.
-    update();
-    window.addEventListener('load', update);
-    requestAnimationFrame(update);
+    light();
+    // Re-run when the role-pill detail opens so its new sentence lights up too
+    window.addEventListener('resize', ()=>{
+      [...section.querySelectorAll('.bio-scroll .hl')].forEach(s=>{
+        if(!spans.includes(s)) spans.push(s);
+      });
+      spans.forEach(s=>{ if(!s.classList.contains('active') && s.offsetParent) setTimeout(()=>s.classList.add('active'), 350); });
+    });
   })();
 
   /* ============================================================
