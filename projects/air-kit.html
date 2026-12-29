@@ -737,7 +737,7 @@
   .p-hero .air3-preview{margin:0 0 24px}
 
   /* ===== Module selector animation (recreated from air3.com) ===== */
-  .msel{margin:28px 0 0;border-radius:32px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center;
+  .msel{margin:24px 0 24px;border-radius:32px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center;
     background:#B9D0DE url(../assets/air-sky.webp) center/cover no-repeat}
   .msel-card{width:min(72%,360px);background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-radius:32px;padding:26px 18px 18px;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
@@ -745,8 +745,8 @@
   .msel-logo{width:18px;height:18px;flex:none;color:#0B0B0B}
   .msel-logo path{fill:currentColor}
   .msel-sub{margin:6px auto 0;max-width:280px;font:400 12px/1.45 'Poppins',var(--f-sans),sans-serif;color:#5E6B73}
-  .msel-list{list-style:none;margin:16px 0 0;padding:14px 12px;border-radius:24px;background:#F2F3F3;display:flex;flex-direction:column;gap:9px}
-  .msel-row{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:999px;background:transparent;
+  .msel-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .msel-row{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:999px;background:rgba(255,255,255,.45);
     transform:scale(.97);transition:background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
   .msel-row.is-on{background:#fff;box-shadow:0 2px 8px rgba(0,37,54,.08);transform:scale(1)}
   .msel-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -856,14 +856,6 @@
   <div class="wrap">
     <p class="sec-label reveal">Our solution</p>
     <h2 class="sec reveal">The identity layer for AIR ecosystem</h2>
-    <p class="lede-2 reveal">
-      AIR provides a unified identity layer: ecosystem partners integrate
-      with AIR where verifications happen all in one place. There are 4 core
-      modules under AIR: AIR Agent, AIR Identity, AIR Loyalty and AIR Money.
-      Partners are able to pick and integrate the features they need and embed
-      them into their product experience.
-    </p>
-
     <figure class="msel reveal" aria-label="Select your AIR modules: partners tick AIR Identity, AIR Agent, AIR Money and AIR Loyalty, one by one or all four.">
       <div class="msel-card">
         <p class="msel-title"><svg class="msel-logo" viewBox="0 0 60 60" aria-hidden="true"> <path fill-rule="evenodd" clip-rule="evenodd" d="M0.659 24.875C3.496 30.213 14.684 29.8 25.659 23.975C36.634 18.138 43.222 9.088 40.397 3.75C37.559-1.587 26.372-1.175 15.397 4.65C4.409 10.488-2.179 19.538 0.659 24.875ZM49.059 52.438C55.097 52.438 59.997 42.363 59.997 29.938C59.997 17.513 55.097 7.438 49.059 7.438C43.022 7.438 38.122 17.513 38.122 29.938C38.122 42.363 43.022 52.438 49.059 52.438ZM25.684 36.025C14.709 30.188 3.521 29.788 0.684 35.125C-2.154 40.463 4.446 49.513 15.422 55.35C26.397 61.188 37.584 61.588 40.422 56.25C43.259 50.913 36.659 41.863 25.684 36.025Z" fill="currentColor"/> </svg>Select your AIR modules</p>
@@ -875,6 +867,14 @@
         </ul>
       </div>
     </figure>
+
+    <p class="lede-2 reveal">
+      AIR provides a unified identity layer: ecosystem partners integrate
+      with AIR where verifications happen all in one place. There are 4 core
+      modules under AIR: AIR Agent, AIR Identity, AIR Loyalty and AIR Money.
+      Partners are able to pick and integrate the features they need and embed
+      them into their product experience.
+    </p>
 
     <figure class="kit-diagram reveal" aria-label="Partner apps embed AIR Kit, which provides onboarding, credentials, and transaction features.">
       <img src="../air-kit-diagram.png" alt="Diagram: partner apps (OK Cashbag, MocaProof, Nansen, Mocaverse, AIR Shop and more) connect to AIR Kit, the identity layer, which provides onboarding (AIR account creation and recovery), credentials (KYC, age proof and partner-specific verifications), and transaction features (embedded assets, send, receive, swaps)." loading="lazy">
