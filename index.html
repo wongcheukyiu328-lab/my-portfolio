@@ -2589,6 +2589,43 @@
   .life-text > .life-p:first-child{flex:1}
   /* No shadow on the nav pill */
   .top-nav{box-shadow:none !important}
+  /* ===== Contact + Experience (3rd section) ===== */
+  .top-nav .nav-menu-toggle{display:none !important}
+  .life{border-radius:0 0 40px 40px;position:relative;z-index:1}
+  .more{--xp:#D3F4FF;position:relative;z-index:0;margin-top:-40px;
+    background-color:#0B0B0C;
+    background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.3px);
+    background-size:22px 22px;background-position:11px 11px;background-attachment:fixed;
+    color:var(--xp);padding:calc(40px + 56px) max(16px,var(--pad)) 64px;display:grid;gap:56px}
+  .more-links{display:flex;flex-direction:column;gap:4px;align-self:end}
+  .more-link{display:inline-flex;align-items:center;gap:.25em;width:max-content;color:var(--xp);text-decoration:none;
+    font-family:'General Sans','Inter Tight','Inter',system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;
+    font-size:clamp(36px,4.2vw,64px);line-height:1.15;transition:opacity .2s}
+  .more-link svg{width:.42em;height:.42em;flex:none;transition:transform .25s var(--ease)}
+  .more-link:hover{opacity:.7}
+  .more-link:hover svg{transform:translate(2px,-2px)}
+  .more-link[download]:hover svg{transform:translateY(3px)}
+  .xp-title{margin:0 0 16px;font-family:'General Sans','Inter',system-ui,sans-serif;font-weight:500;font-size:20px;letter-spacing:-.01em;color:var(--xp)}
+  .xp-list{list-style:none;margin:0;padding:0}
+  .xp-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;
+    padding:12px 0;border-bottom:1px solid rgba(211,244,255,.14)}
+  .xp-logo{width:48px;height:48px;border-radius:12px;background:var(--xp);display:grid;place-items:center;
+    color:#0B0B0C;font:700 20px/1 'General Sans','Inter',system-ui,sans-serif;letter-spacing:-.04em}
+  .xp-logo{overflow:hidden}
+  .xp-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .xp-text{display:flex;flex-direction:column;min-width:0}
+  .xp-co,.xp-role,.xp-yr{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.4;color:var(--xp)}
+  .xp-role{opacity:.62}
+  .xp-yr{white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media (min-width:1024px){
+    .more{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:calc(40px + clamp(80px,14vh,160px)) 0 clamp(64px,10vh,120px);align-items:end}
+    .more-links{padding:0 clamp(24px,3vw,56px) 0 var(--pad)}
+    .more-xp{padding-right:clamp(24px,3vw,56px)}
+    .xp-co,.xp-role,.xp-yr{font-size:17px}
+  }
+
+  /* No grain on the homepage — it was speckling the logos and photos */
+  body::before{display:none}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2612,18 +2649,6 @@
 <!-- ============================================================
      TOP NAV
 ============================================================ -->
-<nav class="top-nav" aria-label="Main navigation">
-  <div class="wrap">
-    <a class="nav-logo" href="index.html">Rachel Wong</a>
-    <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
-      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-    <div class="nav-items" id="navMenu">
-      <a class="nav-ext" href="https://www.linkedin.com/in/cheuk-yiu-rachel-wong/" target="_blank" rel="noopener noreferrer">LinkedIn<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
-      <a class="nav-cta nav-resume" href="resume.pdf" download="Rachel-Wong-Resume.pdf" aria-label="Download resume">Resume<svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M7 2v7.5M3.5 6.5L7 10l3.5-3.5M2.5 12h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </div>
-</nav>
 
 <!-- Email-copied feedback pill (mirrors the "currently building" pill style) -->
 <div id="email-toast" class="email-toast" aria-hidden="true">
@@ -2832,6 +2857,42 @@
     </figure>
   </div>
 </section>
+
+<!-- ============================================================
+     CONTACT + EXPERIENCE (ref: nedimyer.xyz)
+============================================================ -->
+<section class="more" id="experience" aria-label="Contact and experience">
+  <div class="more-links">
+    <a class="more-link" href="https://www.linkedin.com/in/cheuk-yiu-rachel-wong/" target="_blank" rel="noopener noreferrer">LinkedIn<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="more-link" href="resume.pdf" download="Rachel-Wong-Resume.pdf">Resume<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v7.5M3.5 6.5L7 10l3.5-3.5M2.5 12h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="more-xp">
+    <h2 class="xp-title">Experience</h2>
+    <ul class="xp-list">
+      <li class="xp-row">
+        <span class="xp-logo" aria-hidden="true"><img src="assets/logo-animoca.png" alt="" width="48" height="48"></span>
+        <span class="xp-text"><span class="xp-co">AIR @ Animoca Brands</span><span class="xp-role">Senior Product Designer</span></span>
+        <span class="xp-yr">2024 — Now</span>
+      </li>
+      <li class="xp-row">
+        <span class="xp-logo" aria-hidden="true"><img src="assets/logo-cryptocom.png" alt="" width="48" height="48"></span>
+        <span class="xp-text"><span class="xp-co">crypto.com</span><span class="xp-role">Senior Product Designer / Design Manager @ Exchange</span></span>
+        <span class="xp-yr">2020 — 2023</span>
+      </li>
+      <li class="xp-row">
+        <span class="xp-logo" aria-hidden="true"><img src="assets/logo-antbank.png" alt="" width="48" height="48"></span>
+        <span class="xp-text"><span class="xp-co">Ant Bank @ Ant Financial</span><span class="xp-role">Product and Brand Designer</span></span>
+        <span class="xp-yr">2019 — 2020</span>
+      </li>
+      <li class="xp-row">
+        <span class="xp-logo" aria-hidden="true"><img src="assets/logo-onedegree.png" alt="" width="48" height="48"></span>
+        <span class="xp-text"><span class="xp-co">OneDegree</span><span class="xp-role">UI and Brand Designer</span></span>
+        <span class="xp-yr">2017 — 2019</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
 
 
 <!-- kinetic marquee removed -->
