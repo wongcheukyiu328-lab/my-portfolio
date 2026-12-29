@@ -373,6 +373,8 @@
   /* Small grey labels and eyebrows in the body font (Inter) */
   .meta-strip .m-lbl,.two-col .col .m-lbl,.audience-list .row .lbl,.reflection .lbl,.sec-label,
   .stats-block .stats-label,.stat .lbl,.example-stat__lbl,.next-cta .eyebrow,.eyebrow{font-family:var(--f-sans)}
+  /* No shadow on the nav pill */
+  .top-nav{box-shadow:none !important}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -696,6 +698,33 @@
         clearTimeout(hideTimer);
         hideTimer = setTimeout(() => toast.classList.remove('is-on'), 1800);
       });
+    });
+  })();
+</script>
+
+<!-- Back button (top-left) — returns to the homepage project list -->
+<style>
+  .back-btn{position:fixed;top:16px;left:max(16px,env(safe-area-inset-left,0px));z-index:56;
+    display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:999px;
+    background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(14,13,12,.08);
+    font:500 14px/1 'Inter','Inter Tight',system-ui,sans-serif;color:#0e0d0c;text-decoration:none;
+    transition:background .2s ease,transform .2s ease}
+  .back-btn:hover{background:#fff}
+  .back-btn:hover svg{transform:translateX(-2px)}
+  .back-btn svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+  @media (max-width:720px){.back-btn{width:48px;padding:0;justify-content:center}.back-btn span{display:none}}
+</style>
+<a class="back-btn" href="../index.html#work" aria-label="Back to homepage">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Back</span>
+</a>
+<script>
+  /* If the visitor came from this site, go back in history so the homepage keeps its scroll position */
+  (function(){
+    const b=document.querySelector('.back-btn'); if(!b) return;
+    b.addEventListener('click',e=>{
+      try{ if(document.referrer && new URL(document.referrer).host===location.host && history.length>1){ e.preventDefault(); history.back(); } }catch(_){}
     });
   })();
 </script>
