@@ -2490,7 +2490,10 @@
   .life-frame video,.life-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain !important;display:block}
   .strava-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     font:500 14px/1.4 'Inter',system-ui,sans-serif;color:rgba(244,244,242,.55);border:1.5px dashed rgba(244,244,242,.18);border-radius:32px}
-  .life-frame--strava iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .life-frame--strava{display:grid;place-items:center}
+  .life-frame--strava .strava-widget{position:static;width:300px;height:454px;border:0;border-radius:12px;background:#fff;
+    transform-origin:center;flex:none}
+  @media (max-width:1023px){.life-frame--strava{aspect-ratio:auto;padding:24px 0}}
   @media (min-width:1024px){
     .life{padding:clamp(64px,10vh,120px) 0;gap:clamp(48px,8vh,96px)}
     .life-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:start}
@@ -2796,11 +2799,8 @@
       <p class="life-p">I also keep a running routine and will be joining a half marathon in Jan 2027.</p>
     </div>
     <figure class="life-frame life-frame--strava" id="stravaFrame">
-      <!-- STRAVA: replace this placeholder with the widget iframe from Strava -->
-      <div class="strava-placeholder">
-        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#FC4C02" d="M15.39 17.94l-2.09-4.12h-3.07L15.39 24l5.15-10.18h-3.07zM10.06 0L3.1 13.82h4.15l2.81-5.55 2.79 5.55h4.11z"/></svg>
-        <span>Strava widget goes here</span>
-      </div>
+      <iframe class="strava-widget" title="My latest runs on Strava" height="454" width="300" frameborder="0" allowtransparency="true" scrolling="no" loading="lazy"
+        src="https://www.strava.com/athletes/101981136/latest-rides/9b50d0901e5f8c0dc549fd238f6caf5439dd7c19"></iframe>
     </figure>
   </div>
   <div class="life-row">
@@ -3396,6 +3396,16 @@
       if(visible) vids[i].play().catch(()=>{}); else vids[i].pause();
     }),{threshold:.3}).observe(box);
     play(0);
+  })();
+</script>
+
+<script>
+  /* Strava widget is a fixed 300×454 box — scale it down if the frame is shorter */
+  (function(){
+    const f=document.getElementById('stravaFrame'); const w=f&&f.querySelector('.strava-widget'); if(!w) return;
+    const fit=()=>{ if(window.innerWidth<1024){w.style.transform='';return;}
+      const s=Math.min(1,(f.clientHeight-48)/454); w.style.transform=s<1?`scale(${s})`:''; };
+    fit(); window.addEventListener('resize',fit);
   })();
 </script>
 </body></html>
