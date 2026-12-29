@@ -2556,6 +2556,12 @@
 
   /* Hide the "currently building" cursor pill on this layout */
   #airkit-cursor{display:none !important}
+  /* @omocha.labo — two clips side by side fill the frame, played in turn */
+  .life-frame--pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#1E1E1E}
+  .life-frame--pair video{position:static !important;inset:auto;width:100%;height:100%;object-fit:cover !important;
+    opacity:.45;transition:opacity .4s ease}
+  .life-frame--pair video.is-playing{opacity:1}
+
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2780,8 +2786,9 @@
       <p class="life-p">Outside of work, I share my latest toy collection on Instagram
         <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p>
     </div>
-    <figure class="life-frame">
-      <img src="omocha-ig-post.png" alt="A post from my toy collection on @omocha.labo" loading="lazy">
+    <figure class="life-frame life-frame--pair" id="omochaPair" aria-label="Two @omocha.labo unboxing clips, played one after the other">
+      <video src="assets/omocha-1.mp4" poster="assets/omocha-1.jpg" muted playsinline preload="auto"></video>
+      <video src="assets/omocha-2.mp4" poster="assets/omocha-2.jpg" muted playsinline preload="auto"></video>
     </figure>
   </div>
   <div class="life-row">
@@ -3370,6 +3377,25 @@
       svgs.forEach(el=>{el.style.animation='';});
       stage.classList.add('is-in-view');
     });
+  })();
+</script>
+
+<script>
+  /* @omocha.labo — play clip 1, then clip 2, then loop; only while on screen */
+  (function(){
+    const box=document.getElementById('omochaPair'); if(!box) return;
+    const vids=[...box.querySelectorAll('video')]; let i=0, visible=false;
+    const play=(n)=>{
+      vids.forEach((v,k)=>{ v.classList.toggle('is-playing',k===n); if(k!==n){ v.pause(); v.currentTime=0; } });
+      i=n; if(visible) vids[n].play().catch(()=>{});
+    };
+    vids.forEach((v,k)=> v.addEventListener('ended',()=> play((k+1)%vids.length)));
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){ vids.forEach(v=>v.classList.add('is-playing')); return; }
+    new IntersectionObserver(es=>es.forEach(e=>{
+      visible=e.isIntersecting;
+      if(visible) vids[i].play().catch(()=>{}); else vids[i].pause();
+    }),{threshold:.3}).observe(box);
+    play(0);
   })();
 </script>
 </body></html>
