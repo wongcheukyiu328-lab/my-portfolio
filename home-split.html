@@ -2478,6 +2478,30 @@
     .top-nav{left:var(--pad);transform:none}
   }
 
+  /* ===== Outside of design (split section) ===== */
+  .life{background:#1E1E1E;color:#F4F4F2;padding:48px max(16px,var(--pad)) 64px;display:grid;gap:24px}
+  .life-p{margin:0;font-family:'General Sans','Inter Tight','Inter',system-ui,sans-serif;font-weight:500;
+    font-size:clamp(20px,5.6vw,28px);line-height:1.5;letter-spacing:-.018em;color:#F4F4F2}
+  .life-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.18em;
+    text-decoration-color:rgba(244,244,242,.35);transition:text-decoration-color .2s}
+  .life-link:hover,.life-link:focus-visible,.life-link.is-on{text-decoration-color:#F4F4F2}
+  .life-frame{margin:0;border-radius:32px;overflow:hidden;background:#2A2A2A;aspect-ratio:4/3;position:relative}
+  .life-frame video,.life-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain !important;display:block}
+  .life-frame [hidden]{display:none !important}
+  @media (min-width:1024px){
+    .life{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:clamp(64px,10vh,120px) 0 clamp(64px,10vh,120px)}
+    .life-text{padding:0 clamp(24px,3vw,56px) 0 var(--pad);position:sticky;top:clamp(88px,12vh,120px);align-self:start}
+    .life-p{font-size:clamp(17px,min(1.75vw,3.2vh),28px);line-height:1.7}
+    .life-media{padding-right:clamp(24px,3vw,56px)}
+  }
+
+  /* Work section ends with rounded corners that sit over the dark section */
+  .split{position:relative;z-index:2;background:#D3F4FF;border-radius:0 0 40px 40px;overflow:clip}
+  .life{position:relative;z-index:1;margin-top:-40px}
+  .life{padding-top:88px}
+  @media (min-width:1024px){ .life{padding-top:calc(clamp(64px,10vh,120px) + 40px)} }
+
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2548,9 +2572,6 @@
           <span class="hl">Design is more important than ever. I enjoy building strong design foundations<span class="bookshelf" aria-label="Brand guidelines I've worked on">
             <a class="book" data-name="OneDegree" href="https://drive.google.com/file/d/1T9aLVY-_KnVPbJjmVcyfI6m1AT2ykFMs/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="OneDegree brand playbook"><img src="brand-onedegree.png" alt="OneDegree brand playbook spread"></a><a class="book" data-name="Ant Bank" href="https://drive.google.com/file/d/1Utsl1qfX68Rzx3Ay3O1eB1Z8-VqLKBKl/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Ant Bank design book"><img src="brand-antbank.png" alt="The Ant Bank design book — cover and illustration spread"></a><a class="book" data-name="AIR" href="https://www.figma.com/make/Y5tyMEKd5XRmdJwO1PtsDI/AIR-design-system?t=zJZ7hVYz3HmZ1NeB-1" target="_blank" rel="noopener noreferrer" aria-label="AIR design system"><img src="brand-air.png" alt="AIR design system — components and cloud-sky cover"></a>
           </span>, currently exploring tools<span class="ai-heatmap" id="aiHeatmap" aria-label="My AI tools daily activity"></span> and workflow that help to create highly polished products at a <span class="fast-tag" aria-label="fast">fast</span> pace.</span>
-        </p>
-        <p class="bio-scroll bio-postscript" aria-label="Outside of design, I am sharing my toy collections on @omocha.labo, building LEGO sets, doing workout and walking my dog.">
-          <span class="hl">Outside of design, I am sharing <span class="toy-tag"><span class="toy-text toy-text--default">my toy collections</span><span class="toy-text toy-text--hover" aria-hidden="true">🩷 magical girls</span></span> on <a class="bio-link bio-hover" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer" data-peek="omocha-ig-post.png" data-peek-alt="@omocha.labo Instagram post">@omocha.labo</a>, building <button class="lego-tag" type="button" aria-expanded="false" aria-controls="lego-gallery">LEGO sets<span class="lego-tip" aria-hidden="true">click to see</span></button><span class="lego-inline" id="lego-gallery" hidden aria-label="LEGO sets I have built"><span class="lego-pop"><img src="lego/lego-1.png" alt="LEGO set Rachel built" loading="lazy"></span><span class="lego-pop"><img src="lego/lego-2.png" alt="LEGO Wooden Duck (40501) set Rachel built" loading="lazy"></span></span>, <span class="workout-tag"><span class="workout-icon" aria-hidden="true"><img src="pilates.png" alt=""></span><span class="workout-text">doing workout</span></span> and <span class="bio-hover" tabindex="0" data-peek="walking-my-dog.mp4" data-peek-alt="Bagel, Rachel's dachshund, being walked">walking my doooooog</span>.</span>
         </p>
 
         <p class="bio-clock" aria-live="off">It's <span class="bio-clock-time" id="hktClock">--:--:--</span> in Hong Kong <span class="bio-clock-kao" aria-hidden="true">૮ ˙ ﻌ˙ ა</span></p>
@@ -2693,6 +2714,29 @@
   </div>
 </section>
 </div>
+
+<!-- ============================================================
+     OUTSIDE OF DESIGN — text on the left, media on the right
+     (hover or tap a phrase to swap the media)
+============================================================ -->
+<section class="life" id="life" aria-labelledby="lifeText">
+  <div class="life-text">
+    <p class="life-p" id="lifeText">Outside of design, I am sharing
+      <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer" data-media="omocha-ig-post.png" data-alt="My toy collection on @omocha.labo">my toy collections</a> on
+      <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer" data-media="omocha-ig-post.png" data-alt="@omocha.labo Instagram post">@omocha.labo</a>, building
+      <button class="life-link" type="button" data-media="lego/lego-1.png" data-alt="LEGO set I built">LEGO sets</button>,
+      <button class="life-link" type="button" data-media="pilates.png" data-alt="Sunday pilates">doing workout</button> and
+      <button class="life-link is-on" type="button" data-media="walking-my-dog.mp4" data-alt="Bagel, my dachshund, on a walk">walking my doooooog</button>.
+    </p>
+  </div>
+  <div class="life-media">
+    <figure class="life-frame">
+      <video id="lifeVideo" src="walking-my-dog.mp4" muted loop playsinline autoplay aria-label="Bagel, my dachshund, on a walk"></video>
+      <img id="lifeImg" alt="" hidden>
+    </figure>
+  </div>
+</section>
+
 
 <!-- kinetic marquee removed -->
 
@@ -3237,4 +3281,24 @@
   })();
 </script>
 
+
+<script>
+  /* Outside of design — hover / focus / tap a phrase to swap the media */
+  (function(){
+    const links=[...document.querySelectorAll('.life-link')];
+    const vid=document.getElementById('lifeVideo'), img=document.getElementById('lifeImg');
+    if(!links.length||!vid||!img) return;
+    const show=(el)=>{
+      links.forEach(l=>l.classList.toggle('is-on', l.dataset.media===el.dataset.media));
+      const src=el.dataset.media;
+      if(/\.mp4$/.test(src)){ img.hidden=true; vid.hidden=false; if(!vid.src.endsWith(src)) vid.src=src; vid.play().catch(()=>{}); }
+      else { vid.pause(); vid.hidden=true; img.src=src; img.alt=el.dataset.alt||''; img.hidden=false; }
+    };
+    links.forEach(l=>{
+      l.addEventListener('mouseenter',()=>show(l));
+      l.addEventListener('focus',()=>show(l));
+      if(l.tagName==='BUTTON') l.addEventListener('click',()=>show(l));
+    });
+  })();
+</script>
 </body></html>
