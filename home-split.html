@@ -2478,22 +2478,25 @@
     .top-nav{left:var(--pad);transform:none}
   }
 
-  /* ===== Outside of design (split section) ===== */
-  .life{background:#1E1E1E;color:#F4F4F2;padding:48px max(16px,var(--pad)) 64px;display:grid;gap:24px}
+  /* ===== Outside of work — 3 rows, text left / media right (ref: nedimyer.xyz) ===== */
+  .life{background:#1E1E1E;color:#F4F4F2;padding:48px max(16px,var(--pad)) 64px;display:flex;flex-direction:column;gap:56px}
+  .life-row{display:grid;gap:20px}
   .life-p{margin:0;font-family:'General Sans','Inter Tight','Inter',system-ui,sans-serif;font-weight:500;
     font-size:clamp(20px,5.6vw,28px);line-height:1.5;letter-spacing:-.018em;color:#F4F4F2}
-  .life-link{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
-    text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.18em;
-    text-decoration-color:rgba(244,244,242,.35);transition:text-decoration-color .2s}
-  .life-link:hover,.life-link:focus-visible,.life-link.is-on{text-decoration-color:#F4F4F2}
+  .life-link{color:inherit;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.18em;
+    text-decoration-color:rgba(244,244,242,.4);transition:text-decoration-color .2s}
+  .life-link:hover,.life-link:focus-visible{text-decoration-color:#F4F4F2}
   .life-frame{margin:0;border-radius:32px;overflow:hidden;background:#2A2A2A;aspect-ratio:4/3;position:relative}
   .life-frame video,.life-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain !important;display:block}
-  .life-frame [hidden]{display:none !important}
+  .strava-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    font:500 14px/1.4 'Inter',system-ui,sans-serif;color:rgba(244,244,242,.55);border:1.5px dashed rgba(244,244,242,.18);border-radius:32px}
+  .life-frame--strava iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   @media (min-width:1024px){
-    .life{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:clamp(64px,10vh,120px) 0 clamp(64px,10vh,120px)}
-    .life-text{padding:0 clamp(24px,3vw,56px) 0 var(--pad);position:sticky;top:clamp(88px,12vh,120px);align-self:start}
+    .life{padding:clamp(64px,10vh,120px) 0;gap:clamp(48px,8vh,96px)}
+    .life-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:start}
+    .life-text{padding:0 clamp(24px,3vw,56px) 0 var(--pad);position:sticky;top:clamp(88px,12vh,120px)}
     .life-p{font-size:clamp(17px,min(1.75vw,3.2vh),28px);line-height:1.7}
-    .life-media{padding-right:clamp(24px,3vw,56px)}
+    .life-frame{margin-right:clamp(24px,3vw,56px)}
   }
 
   /* Work section ends with rounded corners that sit over the dark section */
@@ -2769,20 +2772,34 @@
      OUTSIDE OF DESIGN — text on the left, media on the right
      (hover or tap a phrase to swap the media)
 ============================================================ -->
-<section class="life" id="life" aria-labelledby="lifeText">
-  <div class="life-text">
-    <p class="life-p" id="lifeText">Outside of design, I am sharing
-      <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer" data-media="omocha-ig-post.png" data-alt="My toy collection on @omocha.labo">my toy collections</a> on
-      <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer" data-media="omocha-ig-post.png" data-alt="@omocha.labo Instagram post">@omocha.labo</a>, building
-      <button class="life-link" type="button" data-media="lego/lego-1.png" data-alt="LEGO set I built">LEGO sets</button>,
-      <button class="life-link" type="button" data-media="pilates.png" data-alt="Sunday pilates">doing workout</button> and
-      <button class="life-link is-on" type="button" data-media="walking-my-dog.mp4" data-alt="Bagel, my dachshund, on a walk">walking my doooooog</button>.
-    </p>
-  </div>
-  <div class="life-media">
+<section class="life" id="life" aria-label="Outside of work">
+  <div class="life-row">
+    <div class="life-text">
+      <p class="life-p">Outside of work, I share my latest toy collection on Instagram
+        <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p>
+    </div>
     <figure class="life-frame">
-      <video id="lifeVideo" src="walking-my-dog.mp4" muted loop playsinline autoplay aria-label="Bagel, my dachshund, on a walk"></video>
-      <img id="lifeImg" alt="" hidden>
+      <img src="omocha-ig-post.png" alt="A post from my toy collection on @omocha.labo" loading="lazy">
+    </figure>
+  </div>
+  <div class="life-row">
+    <div class="life-text">
+      <p class="life-p">I also keep a running routine and will be joining a half marathon in Jan 2027.</p>
+    </div>
+    <figure class="life-frame life-frame--strava" id="stravaFrame">
+      <!-- STRAVA: replace this placeholder with the widget iframe from Strava -->
+      <div class="strava-placeholder">
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#FC4C02" d="M15.39 17.94l-2.09-4.12h-3.07L15.39 24l5.15-10.18h-3.07zM10.06 0L3.1 13.82h4.15l2.81-5.55 2.79 5.55h4.11z"/></svg>
+        <span>Strava widget goes here</span>
+      </div>
+    </figure>
+  </div>
+  <div class="life-row">
+    <div class="life-text">
+      <p class="life-p">And most days, I'm out walking my doooooog.</p>
+    </div>
+    <figure class="life-frame">
+      <video src="walking-my-dog.mp4" muted loop playsinline autoplay aria-label="Bagel, my dachshund, on a walk"></video>
     </figure>
   </div>
 </section>
@@ -3332,25 +3349,7 @@
 </script>
 
 
-<script>
-  /* Outside of design — hover / focus / tap a phrase to swap the media */
-  (function(){
-    const links=[...document.querySelectorAll('.life-link')];
-    const vid=document.getElementById('lifeVideo'), img=document.getElementById('lifeImg');
-    if(!links.length||!vid||!img) return;
-    const show=(el)=>{
-      links.forEach(l=>l.classList.toggle('is-on', l.dataset.media===el.dataset.media));
-      const src=el.dataset.media;
-      if(/\.mp4$/.test(src)){ img.hidden=true; vid.hidden=false; if(!vid.src.endsWith(src)) vid.src=src; vid.play().catch(()=>{}); }
-      else { vid.pause(); vid.hidden=true; img.src=src; img.alt=el.dataset.alt||''; img.hidden=false; }
-    };
-    links.forEach(l=>{
-      l.addEventListener('mouseenter',()=>show(l));
-      l.addEventListener('focus',()=>show(l));
-      if(l.tagName==='BUTTON') l.addEventListener('click',()=>show(l));
-    });
-  })();
-</script>
+
 
 <script>
   /* crypto.com card — replay the design-token build-up each time the graphic is hovered */
