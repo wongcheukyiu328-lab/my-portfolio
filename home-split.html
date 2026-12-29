@@ -2502,6 +2502,26 @@
   .life{padding-top:88px}
   @media (min-width:1024px){ .life{padding-top:calc(clamp(64px,10vh,120px) + 40px)} }
 
+  /* ===== Project captions: hidden until you hover the graphic ===== */
+  .split > .work .proj-meta .proj-eyebrow,
+  .split > .work .proj-meta .proj-cta{display:none}
+  @media (hover:hover) and (pointer:fine) and (min-width:1024px){
+    .split > .work .proj-card{position:relative}
+    .split > .work .proj-meta{
+      position:absolute;left:20px;bottom:20px;max-width:calc(100% - 40px);
+      padding:14px 18px;border-radius:20px;
+      background:rgba(255,255,255,.86);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      box-shadow:0 6px 20px rgba(14,13,12,.10);
+      opacity:0;transform:translateY(8px);pointer-events:none;
+      transition:opacity .25s var(--ease),transform .3s var(--ease);
+    }
+    .split > .work .proj-meta h3{margin:0}
+    .split > .work .proj-meta p{margin-top:4px}
+    .split > .work .proj-card:hover .proj-meta,
+    .split > .work .proj-card:focus-within .proj-meta{opacity:1;transform:none}
+  }
+
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
