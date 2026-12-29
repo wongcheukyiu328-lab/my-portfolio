@@ -3351,4 +3351,24 @@
     });
   })();
 </script>
+
+<script>
+  /* crypto.com card — replay the design-token build-up each time the graphic is hovered */
+  (function(){
+    const card=document.querySelector('.split .proj-hero.cdc-hero');
+    const stage=card && card.querySelector('.cdc-tokens-anim');
+    if(!stage) return;
+    let busyUntil=0;
+    card.addEventListener('mouseenter',()=>{
+      const now=performance.now();
+      if(now<busyUntil) return;          /* let a running sequence finish first */
+      busyUntil=now+1800;
+      const svgs=stage.querySelectorAll('.cdc-svg');
+      svgs.forEach(el=>{el.style.animation='none';});
+      void stage.offsetWidth;            /* reflow so the animation restarts */
+      svgs.forEach(el=>{el.style.animation='';});
+      stage.classList.add('is-in-view');
+    });
+  })();
+</script>
 </body></html>
