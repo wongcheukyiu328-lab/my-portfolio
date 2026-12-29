@@ -2507,18 +2507,22 @@
   .split > .work .proj-meta .proj-cta{display:none}
   @media (hover:hover) and (pointer:fine) and (min-width:1024px){
     .split > .work .proj-card{position:relative}
+    /* Caption sits inside the graphic, on a soft dark gradient that fades in on hover */
     .split > .work .proj-meta{
-      position:absolute;left:0;top:calc(100% + 12px);right:0;
-      opacity:0;transform:translateY(-4px);pointer-events:none;
-      transition:opacity .25s var(--ease),transform .3s var(--ease);
+      position:absolute;left:0;right:0;bottom:0;
+      padding:96px 28px 24px;border-radius:0 0 32px 32px;
+      background:linear-gradient(to top,rgba(8,12,18,.68) 0%,rgba(8,12,18,.38) 45%,rgba(8,12,18,0) 100%);
+      opacity:0;pointer-events:none;
+      transition:opacity .3s var(--ease);
     }
-    /* Room under each graphic for the caption to appear in */
-    .split > .work .proj-col{gap:96px}
-    .split > .work .proj-grid{row-gap:96px}
+    .split > .work .proj-meta h3,.split > .work .proj-meta p{color:#fff;transform:translateY(6px);transition:transform .35s var(--ease)}
+    .split > .work .proj-meta p{color:rgba(255,255,255,.86)}
+    .split > .work .proj-card:hover .proj-meta h3,.split > .work .proj-card:hover .proj-meta p,
+    .split > .work .proj-card:focus-within .proj-meta h3,.split > .work .proj-card:focus-within .proj-meta p{transform:none}
     .split > .work .proj-meta h3{margin:0}
     .split > .work .proj-meta p{margin-top:4px}
     .split > .work .proj-card:hover .proj-meta,
-    .split > .work .proj-card:focus-within .proj-meta{opacity:1;transform:none}
+    .split > .work .proj-card:focus-within .proj-meta{opacity:1}
   }
 
 </style>
