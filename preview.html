@@ -2628,6 +2628,8 @@
   body::before{display:none}
   /* No nav on the homepage — top margin now matches the side margin */
   @media (max-width:1023px){ .split > .hero.hero-scroll{padding-top:0 !important} .split > .hero.hero-scroll .hero-stage{padding-top:var(--pad) !important} }
+  /* Inline brand icon in the Outside of work copy (matches the bio's inline icons) */
+  .life-icon{display:inline-block;width:1.15em;height:1.15em;border-radius:.28em;vertical-align:-.2em;margin:0 .08em 0 .12em;background:#fff}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2837,13 +2839,13 @@
   <!-- Desktop: both paragraphs pinned on the left (top + bottom), media scrolls on the right -->
   <div class="life-text">
     <p class="life-p">Outside of work, I share my latest toy collection on Instagram
-        <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p>
+        <img class="life-icon" src="assets/omocha-icon.png" alt="" width="64" height="64"> <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p>
     <p class="life-p">I also keep a running routine and will be joining the Standard Chartered half marathon in Jan 2027.</p>
     <p class="life-note">P.S. I have a doooooog Bagel Jai, a long-haired dachshund.</p>
   </div>
   <div class="life-media">
     <div class="life-mtext"><p class="life-p">Outside of work, I share my latest toy collection on Instagram
-        <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p></div>
+        <img class="life-icon" src="assets/omocha-icon.png" alt="" width="64" height="64"> <a class="life-link" href="https://www.instagram.com/omocha.labo/" target="_blank" rel="noopener noreferrer">@omocha.labo</a>.</p></div>
     <figure class="life-frame life-frame--pair" id="omochaPair" aria-label="Two @omocha.labo unboxing clips, played one after the other">
       <video src="assets/omocha-1.mp4" poster="assets/omocha-1.jpg" muted playsinline preload="auto"></video>
       <video src="assets/omocha-2.mp4" poster="assets/omocha-2.jpg" muted playsinline preload="auto"></video>
