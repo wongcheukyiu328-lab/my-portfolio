@@ -2454,7 +2454,7 @@
     }
     .split > .hero.hero-scroll .hero-stage{
       position:relative;min-height:0;height:100%;align-items:stretch;
-      padding-top:clamp(88px,12vh,120px);padding-bottom:clamp(24px,5vh,48px);
+      padding-top:var(--pad);padding-bottom:clamp(24px,5vh,48px);
     }
     .split > .hero.hero-scroll .wrap{width:100%;padding-right:clamp(24px,3vw,56px)}
     .split > .hero.hero-scroll .hero-centered{
@@ -2467,7 +2467,7 @@
     .split .hero-eyes .pupil{width:clamp(16px,2.8vh,28px);height:clamp(16px,2.8vh,28px)}
     .split .hero-bottom{display:block}
     /* Right column: projects stacked, page scroll moves them under the pinned intro */
-    .split > .work{padding:clamp(88px,12vh,120px) clamp(24px,3vw,56px) 64px 0 !important}
+    .split > .work{padding:var(--pad) clamp(24px,3vw,56px) 64px 0 !important}
     .split > .work .wrap{padding:0;max-width:none}
     .split > .work .work-col{max-width:none}
     .split > .work .proj-grid{row-gap:56px}
@@ -2497,7 +2497,7 @@
   @media (min-width:1024px){
     .life{padding:clamp(64px,10vh,120px) 0;gap:clamp(48px,8vh,96px)}
     .life-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:start}
-    .life-text{padding:0 clamp(24px,3vw,56px) 0 var(--pad);position:sticky;top:clamp(88px,12vh,120px)}
+    .life-text{padding:0 clamp(24px,3vw,56px) 0 var(--pad);position:sticky;top:var(--pad)}
     .life-p{font-size:clamp(17px,min(1.75vw,3.2vh),28px);line-height:1.7}
     .life-frame{margin-right:clamp(24px,3vw,56px)}
   }
@@ -2573,8 +2573,8 @@
   @media (min-width:1024px){
     .life{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:0 !important;padding-bottom:clamp(48px,8vh,96px)}
     .life-text{display:flex;flex-direction:column;justify-content:space-between;
-      position:sticky !important;top:clamp(88px,12vh,120px) !important;
-      height:calc(100vh - clamp(88px,12vh,120px));height:calc(100dvh - clamp(88px,12vh,120px));box-sizing:border-box;
+      position:sticky !important;top:var(--pad) !important;
+      height:calc(100vh - var(--pad));height:calc(100dvh - var(--pad));box-sizing:border-box;
       padding:0 clamp(24px,3vw,56px) clamp(32px,6vh,64px) var(--pad) !important}
     .life-text .life-p{margin-top:-.35em}  /* optical: cap height lines up with the media's top edge */
     .life-mtext{display:none}
@@ -2626,6 +2626,8 @@
 
   /* No grain on the homepage — it was speckling the logos and photos */
   body::before{display:none}
+  /* No nav on the homepage — top margin now matches the side margin */
+  @media (max-width:1023px){ .split > .hero.hero-scroll{padding-top:0 !important} .split > .hero.hero-scroll .hero-stage{padding-top:var(--pad) !important} }
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
