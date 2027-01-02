@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIR product demo site | Rachel Wong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500;600&family=Inter:wght@400..700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Linotte:wght@700&family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700&family=Stack+Sans+Headline:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F5F5F5;              /* shared page bg with air-kit */
+    --ink:#131313;
+    --ink-2:#2a2a2a;
+    --muted:#7a7671;
+    --line:rgba(19,19,19,.12);
+    --accent:#131313;
+    --f-sans:'Inter',system-ui,sans-serif;
+    --f-display:'Stack Sans Headline','Inter Tight','Inter',system-ui,sans-serif;
+    --f-mono:'Inter','Inter Tight',system-ui,sans-serif;
+    --pad:max(24px,5vw);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--f-sans);font-weight:460;font-size:14px;line-height:1.4286;letter-spacing:-0.09px;
+    -webkit-font-smoothing:antialiased;
+  }
+::selection{background:#B1D3FA;color:#0e0d0c}
+
+  /* Cross-document view transition — smooth crossfade between pages */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    animation-duration:.45s;
+    animation-timing-function:cubic-bezier(.2,.7,.2,1);
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:calc(520px + 2 * var(--pad));margin:0 auto;padding:0 var(--pad);position:relative}
+  .wrap-wide{max-width:1260px;margin:0 auto;padding:0 var(--pad);position:relative}
+
+  /* ============================================================
+     TOP NAV — floating pill, same as index.html
+  ============================================================ */
+  .top-nav{
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    z-index:55;
+    display:flex;align-items:center;gap:8px;
+    padding:7px 8px 7px 18px;
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(18px) saturate(1.6);
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(14,13,12,.08);
+    border-radius:999px;
+    box-shadow:0 6px 20px rgba(14,13,12,.08), 0 1px 0 rgba(255,255,255,.5) inset;
+    max-width:calc(100vw - 24px);
+    font-family:'Inter Tight','Inter',system-ui,sans-serif;
+  }
+  .nav-logo{
+    font-family:'Fredoka','Linotte','Inter Tight',system-ui,sans-serif;
+    font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);
+    text-decoration:none;white-space:nowrap;
+  }
+  .nav-items{display:flex;gap:6px;align-items:center;font-size:13px}
+  .nav-items a{
+    color:var(--ink);text-decoration:none;font-weight:500;
+    padding:7px 12px;border-radius:999px;
+    transition:background .2s var(--ease),color .2s var(--ease);white-space:nowrap;
+  }
+  .nav-items a:hover{background:rgba(14,13,12,.06)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px !important;background:var(--ink);color:#fff !important;
+    font-weight:600;border-radius:999px;
+    transition:transform .2s var(--ease), background .2s var(--ease);
+  }
+  .nav-cta:hover{background:#2a2a2a !important;transform:translateY(-1px)}
+  button.nav-cta{
+    appearance:none;border:none;cursor:pointer;
+    font:inherit;font-size:13px;font-weight:600;font-family:inherit;
+    line-height:1.2;letter-spacing:inherit;
+  }
+  .nav-items a.nav-ext{display:inline-flex;align-items:center;gap:5px}
+  .nav-items a.nav-ext svg{width:11px;height:11px;opacity:.55;transition:transform .2s var(--ease),opacity .2s var(--ease)}
+  .nav-items a.nav-ext:hover svg{transform:translate(1px,-1px);opacity:1}
+  .nav-menu-toggle{
+    display:none;align-items:center;justify-content:center;
+    width:38px;height:38px;
+    appearance:none;border:none;background:transparent;cursor:pointer;
+    padding:0;border-radius:50%;
+    color:var(--ink);
+    transition:background .2s var(--ease);
+  }
+  .nav-menu-toggle:hover{background:rgba(14,13,12,.06)}
+  .nav-menu-toggle .burger{
+    position:relative;width:18px;height:14px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .nav-menu-toggle .burger span{
+    display:block;width:100%;height:1.8px;
+    background:currentColor;border-radius:1px;
+    transition:transform .25s var(--ease), opacity .25s var(--ease);
+  }
+  .nav-menu-toggle[aria-expanded="true"] .burger span:nth-child(1){
+    transform:translateY(6px) rotate(45deg);
+  }
+  .nav-menu-toggle[aria-expanded="true"] .burger span:nth-child(2){
+    opacity:0;
+  }
+  .nav-menu-toggle[aria-expanded="true"] .burger span:nth-child(3){
+    transform:translateY(-6px) rotate(-45deg);
+  }
+  @media (max-width:720px){
+    /* Mobile nav: Rachel Wong centered, menu icon on the right */
+    .top-nav{
+      padding:6px 24px;gap:48px;
+      display:flex;align-items:center;
+    }
+    .nav-logo{
+      display:inline-flex;align-items:center;
+      height:38px;line-height:1;
+    }
+    .nav-menu-toggle{
+      display:inline-flex;
+      margin:0;
+    }
+    .top-nav .nav-items{
+      position:absolute;top:calc(100% + 8px);left:50%;
+      flex-direction:column;align-items:stretch;gap:2px;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+      border:1px solid rgba(14,13,12,.08);border-radius:14px;
+      box-shadow:0 12px 32px rgba(14,13,12,.12);
+      padding:6px;min-width:180px;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transform:translateX(-50%) translateY(-4px);
+      transition:opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
+    }
+    .top-nav .nav-items.is-open{
+      opacity:1;visibility:visible;pointer-events:auto;
+      transform:translateX(-50%) translateY(0);
+      transition:opacity .2s var(--ease), transform .2s var(--ease), visibility 0s;
+    }
+    .top-nav .nav-items a,
+    .top-nav .nav-items button.nav-cta{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:10px 14px !important;border-radius:10px;width:100%;
+      font-size:14px;font-weight:500;text-align:left;white-space:nowrap;
+      background:transparent !important;color:var(--ink) !important;
+    }
+    .top-nav .nav-items button.nav-cta{
+      background:var(--ink) !important;color:#fff !important;font-weight:600;
+      margin-top:2px;justify-content:center;
+    }
+    .top-nav .nav-items a:hover{background:rgba(14,13,12,.06) !important}
+    .top-nav .nav-items button.nav-cta:hover{background:#2a2a2a !important;color:#fff !important}
+  }
+  .email-toast{
+    position:fixed;top:0;left:0;
+    pointer-events:none;z-index:9999;
+    padding:9px 16px;border-radius:999px;
+    background:#B1D3FA;color:#0e0d0c;
+    font-family:var(--f-display,'Stack Sans Headline','Inter Tight',system-ui,sans-serif);
+    font-size:13px;font-weight:500;
+    transform:translate(-50%, 8px) scale(.6);
+    opacity:0;
+    transition:opacity .2s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+    white-space:nowrap;
+    box-shadow:0 8px 22px rgba(14,13,12,.18);
+    display:inline-flex;align-items:center;gap:8px;
+    transform-origin:top center;
+  }
+  .email-toast.is-on{opacity:1;transform:translate(-50%, 8px) scale(1)}
+  .email-toast .dots{display:inline-flex;gap:3px}
+  .email-toast .dots span{
+    width:3px;height:3px;border-radius:50%;background:#0e0d0c;
+    animation:email-toast-dots 1.2s ease-in-out infinite both;
+  }
+  .email-toast .dots span:nth-child(2){animation-delay:.18s}
+  .email-toast .dots span:nth-child(3){animation-delay:.36s}
+  @keyframes email-toast-dots{
+    0%,80%,100%{opacity:.18;transform:translateY(0)}
+    40%{opacity:1;transform:translateY(-1.5px)}
+  }
+
+  /* Hero */
+  .p-hero{padding:120px 0 40px}
+  .p-hero .p-hero-logo{
+    display:block;width:56px;height:56px;margin:0 0 24px;
+    border-radius:14px;
+  }
+  .p-hero .tagline{
+    font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);
+    margin:0 0 24px;
+  }
+  .p-hero h1{
+    font-family:var(--f-display);font-weight:500;
+    font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.025em;
+    margin:0 0 28px;text-wrap:balance;
+  }
+  /* Before / After workflow loops */
+  .wf-pair{display:grid;gap:64px;margin-top:48px}
+  .wf{margin:0;min-width:0;
+    --wf-line:#A3A09B;
+    --wf-c1:#3494BA;--wf-c2:#7684DA;--wf-c3:#459985;--wf-c4:#CC67B6;--wf-c5:#A68913}
+  .wf figcaption{margin:0 0 4px;text-align:left;
+    font-family:'Poppins',var(--f-display);font-size:12px;line-height:16px;font-weight:500;color:var(--ink)}
+  .wf-scroll{overflow:hidden}
+  .wf-loop{position:relative;min-width:480px;padding-top:44px}
+  .wf-loop::before{content:"";position:absolute;left:0;right:0;top:8px;bottom:var(--wf-mid);
+    border:1.5px solid var(--wf-line);border-radius:30px}
+  .wf--before .wf-loop{--wf-mid:14px}
+  .wf--after .wf-loop{--wf-mid:11px}
+  .wf-row{position:relative;display:flex;align-items:center;list-style:none;
+    margin:0;padding:0 26px 0 36px}
+  .wf-row > li{background:var(--bg)}
+  .wf-head{display:flex;padding-right:8px;
+    background:linear-gradient(to right,transparent calc(100% - 8px),var(--bg) calc(100% - 8px))!important}
+  .wf-head svg path,.wf-arrow svg path{fill:none;stroke:var(--wf-line);stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round}
+  .wf-head svg{width:10px;height:12px}
+  .wf-arrow{flex:1;display:flex;justify-content:center;min-width:20px;padding:0 2px}
+  .wf-arrow svg{width:16px;height:16px}
+  .wf-step{font-family:'Poppins',var(--f-display);white-space:nowrap;padding:0 4px}
+  .wf--before .wf-step{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.02em}
+  .wf--after .wf-step{font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.02em}
+  .wf-c1{color:var(--wf-c1)}.wf-c2{color:var(--wf-c2)}.wf-c3{color:var(--wf-c3)}
+  .wf-c4{color:var(--wf-c4)}.wf-c5{color:var(--wf-c5)}
+  .p-hero .wf-pair + .p-intro{margin-top:40px}
+  .p-hero .p-intro{
+    margin-top:40px;
+  }
+  .p-hero .p-intro p{
+    font-size:14px;line-height:20px;color:var(--ink-2);
+    margin:0 0 12px;
+  }
+  .p-hero .p-intro p:last-child{margin-bottom:0}
+
+  /* Meta strip */
+  .meta-strip{
+    display:grid;grid-template-columns:1fr 2fr;gap:40px;
+    padding:0 0 20px;margin-top:56px;
+  }
+  @media (max-width:800px){.meta-strip{grid-template-columns:1fr;gap:24px}}
+  .meta-strip .m-lbl{font-family:var(--f-display);font-weight:400;font-size:14px;line-height:20px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px}
+  .meta-strip .m-val{font-size:14px;color:var(--ink);line-height:20px}
+
+  /* Impact — AIR Design System spec (Figma 8880:2719) */
+  .impact-cards{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+    margin:48px 0 8px;
+  }
+  .impact-card{
+    display:flex;flex-direction:column;gap:8px;
+    padding:24px;border-radius:16px;
+  }
+  .impact-card--a{background:#d6e0e5}
+  .impact-card--b{background:#9bd5ea}
+  .impact-card--c{background:#fafafa}
+  .impact-card .k{
+    margin:0;font-family:'Poppins',var(--f-display);font-weight:500;
+    font-size:32px;line-height:1.1;letter-spacing:-.04em;color:#000;
+  }
+  .impact-card .v{
+    margin:0;font-family:'Poppins',var(--f-sans);font-weight:600;
+    font-size:14px;line-height:1.3;letter-spacing:-.02em;color:#002536;
+  }
+  @media (max-width:640px){
+    .impact-cards{grid-template-columns:1fr}
+  }
+
+  /* Hero image */
+  .hero-image{
+    margin-top:60px;
+    border-radius:12px;overflow:hidden;
+    aspect-ratio:16/9;
+    background:#0e0d0c;
+    position:relative;
+  }
+  .hero-image .lp-bar{position:absolute;top:0;left:0;right:0;height:38px;z-index:2}
+  .hero-image .lp-scroll{position:absolute;top:38px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
+  .hero-image .lp-scroll img{width:100%;display:block;animation:scroll-y 22s ease-in-out infinite alternate}
+  @keyframes scroll-y{0%{transform:translateY(0)}100%{transform:translateY(-61%)}}
+
+  /* Section rhythm */
+  section{padding:80px 0}
+  section + section{padding-top:0}
+
+  h2.sec{
+    font-family:var(--f-display);font-weight:500;
+    font-size:16px;line-height:1.2;letter-spacing:-.02em;
+    margin:0 0 20px;text-wrap:balance;
+  }
+  .sec-label{
+    font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);
+    margin:0 0 14px;
+  }
+
+  /* Prose column */
+  .prose{max-width:64ch}
+  .prose p{
+    font-size:14px;line-height:20px;color:var(--ink-2);
+    margin:0 0 20px;
+  }
+  .prose p:last-child{margin-bottom:0}
+  .prose p b, .prose p strong{font-weight:600;color:var(--ink)}
+
+  /* Two col text */
+  .two-col{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  }
+  @media (max-width:800px){.two-col{grid-template-columns:1fr;gap:32px}}
+  .two-col .col p{font-size:14px;line-height:20px;color:var(--ink-2);margin:0 0 12px}
+  .two-col .col p:last-child{margin-bottom:0}
+  .two-col .col p b{font-weight:600;color:var(--ink)}
+
+  /* Chapter block (numbered long-form) */
+  .chap{padding:40px 0}
+  .chap-head{margin-bottom:20px}
+  @media (max-width:800px){.chap-head{margin-bottom:16px}}
+  .chap-no{display:none}      /* "Step 0X / label" sidebar removed */
+  .chap h3{
+    font-family:var(--f-display);
+    font-weight:500;font-size:16px;
+    line-height:1.2;letter-spacing:-.018em;
+    margin:0;
+  }
+  .chap-body{max-width:none}
+  .chap-body p{font-size:14px;line-height:20px;color:var(--ink-2);margin:0 0 12px}
+  .chap-body p:last-child{margin-bottom:0}
+  .chap-body p b{font-weight:600;color:var(--ink)}
+
+  /* Team + products snapshot (Step 05) */
+  .team-snapshot{
+    display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:0 56px;
+    align-items:start;
+    padding:28px 0 36px;margin:28px 0 0;
+    border-top:1px solid var(--line);
+  }
+  .team-snapshot .ts-cell{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .team-snapshot .ts-n{
+    font-family:var(--f-display);font-weight:500;
+    font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--ink);
+  }
+  .team-snapshot .ts-l{
+    font-family:'DM Sans',var(--f-sans);font-size:13px;line-height:1.4;
+    color:var(--muted);
+  }
+  .team-snapshot .ts-ex{
+    display:block;margin-top:4px;font-size:12px;color:var(--muted);
+    line-height:1.5;
+  }
+  @media (max-width:800px){
+    .team-snapshot{grid-template-columns:repeat(2,1fr);gap:24px 24px;padding:24px 0 28px}
+  }
+
+  /* Audience list (Step 05) — eyebrow + paragraph, hairline dividers */
+  .audience-list{margin:40px 0 8px;display:flex;flex-direction:column}
+  .audience-list .row{
+    display:grid;grid-template-columns:1fr;gap:12px;
+    padding:28px 0;
+  }
+  .audience-list .row .lbl{
+    font-family:var(--f-display);font-weight:400;
+    font-size:12px;line-height:1.5;color:var(--muted);
+    letter-spacing:0;text-transform:none;padding-top:4px;
+  }
+  .audience-list .row .body{font-size:14px;line-height:20px;color:var(--ink-2);margin:0}
+  .audience-list .row .body p{margin:0 0 12px}
+  .audience-list .row .body p:last-child{margin-bottom:0}
+  .audience-list .row .body b{font-weight:600;color:var(--ink)}
+  .audience-list .row .body ol.findings{list-style:none;margin:0;padding:0;counter-reset:finding;display:flex;flex-direction:column;gap:14px}
+  .audience-list .row .body ol.findings li{font-size:14px;line-height:20px;color:var(--ink-2);padding-left:34px;position:relative;counter-increment:finding}
+  .audience-list .row .body ol.findings li::before{
+    content:counter(finding) ".";
+    position:absolute;left:0;top:0;
+    font-family:'DM Sans',var(--f-sans);
+    font-size:14px;line-height:20px;color:var(--muted);
+  }
+  .audience-list .row .body ol.findings li b{font-weight:600;color:var(--ink)}
+  .audience-list .row .body a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .audience-list .row .body code{
+    font-family:var(--f-mono);
+    font-size:.88em;color:var(--ink);
+    background:rgba(0,0,0,.05);
+    padding:1px 6px;border-radius:3px;
+    white-space:nowrap;
+  }
+  @media (max-width:800px){
+    .audience-list .row{grid-template-columns:1fr;gap:10px;padding:22px 0}
+  }
+
+  /* Reflection block */
+  .reflection{
+    margin:48px 0 8px;
+    display:grid;grid-template-columns:1fr;gap:12px;
+  }
+  .reflection .lbl{
+    font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;
+    text-transform:none;color:var(--muted);padding-top:4px;
+  }
+  .reflection .body p{font-size:14px;line-height:20px;color:var(--ink-2);margin:0 0 12px}
+  .reflection .body p:last-child{margin-bottom:0}
+  .reflection .body p b{font-weight:600;color:var(--ink)}
+  @media (max-width:800px){
+    .reflection{grid-template-columns:1fr;gap:12px}
+  }
+
+  /* Visual block */
+  .figure{
+    margin:40px 0 12px;border-radius:12px;overflow:hidden;
+    background:#0e0d0c;aspect-ratio:16/9;position:relative;
+  }
+  .figure.token-flow{aspect-ratio:auto;background:none;border-radius:0;margin:40px 0 12px}
+  .figure.token-flow img{display:block;width:100%;height:auto}
+  .figure.ds-figure.demo-site .lp-scroll.ds-stage{aspect-ratio:1120/780;background:#fff}
+  .figure .ds-stage iframe.ds-live.demo-live{width:1120px;height:780px;background:#fff}
+  .audience-list .row .body ol.findings li > .fig-actions{margin-left:-34px}
+  /* more air after a point that ends in a figure or button, before the next point */
+  .audience-list .row .body ol.findings > li:has(.figure,.crit,.video-pair,.fig-actions,.scn-list) + li{margin-top:26px}
+  /* Fig. 02 live landing, rendered at desktop width and scaled to fit (view only) */
+  .figure.ds-figure{aspect-ratio:auto;padding-top:38px}
+  .figure.ds-figure .lp-scroll.ds-stage{position:relative;top:auto;left:auto;right:auto;bottom:auto;
+    aspect-ratio:1400/872;background:#E5E9EA;overflow:hidden}
+  .figure.ds-figure .ds-stage img.ds-landing{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 0%;animation:none;z-index:1}
+  .figure .ds-stage iframe.ds-live{position:absolute;top:0;left:0;width:1400px;height:872px;
+    border:0;transform-origin:0 0;pointer-events:none;background:transparent;z-index:2}
+  /* Browser window chrome (light macOS style), shared by every .lp-bar */
+  .lp-bar{display:flex;align-items:center;gap:8px;padding:0 13px;
+    background:linear-gradient(#F6F6F8,#EFEEF2);border-bottom:1px solid #E2E1E6;box-sizing:border-box}
+  .lp-bar .b{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+  .lp-bar .b:nth-child(1){background:#ED6A5E}
+  .lp-bar .b:nth-child(2){background:#F4BF4F}
+  .lp-bar .b:nth-child(3){background:#61C554}
+  .lp-bar .url{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 140px);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f-sans),system-ui,sans-serif;
+    font-size:13px;font-weight:600;color:#4A4A4F;letter-spacing:0}
+  .figure:has(> .lp-bar),.hero-image:has(.lp-bar){box-shadow:0 0 0 1px #E2E1E6}
+  .figure .lp-bar{position:absolute;top:0;left:0;right:0;height:38px;z-index:2}
+  .figure .lp-scroll{position:absolute;top:38px;left:0;right:0;bottom:0;overflow:hidden;background:#fff}
+  .figure .lp-scroll img{width:100%;display:block;animation:scroll-y-loop 22s linear infinite}
+  @keyframes scroll-y-loop{
+    0%, 4%   {transform:translateY(0)}
+    100%     {transform:translateY(-61%)}
+  }
+  /* Full-height figure — natural aspect, no scroll */
+  .figure.full{aspect-ratio:auto;padding-top:38px;background:#fff}
+  .figure.full .lp-scroll{position:static;top:auto;left:auto;right:auto;bottom:auto}
+  .figure.full .lp-scroll img{animation:none}
+
+  /* Video figure (prototype demos) — looping mp4, no chrome, responsive */
+  .figure.video{
+    background:#fff;padding:0;overflow:hidden;
+    aspect-ratio:1440/1294;border-radius:32px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .figure.video video{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+  /* Fig.06 uses its own native aspect (1440x856 from source) */
+  .figure.video.wide{aspect-ratio:1440/856;background:#fff}
+  .figure.video.wide video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transform-origin:center center}
+  /* Desktop: Fig.06/08 break out of the numbered-list indent and
+     span the full .wrap content width (34px = li padding). */
+  @media (min-width:801px){
+    .audience-list .row .body ol.findings li .video-pair.wide-demo,
+    .audience-list .row .body ol.findings li .figure.demo-wide,
+    .audience-list .row .body ol.findings li .demo-wide-caption,
+    .audience-list .row .body ol.findings li .demo-wide-actions{
+      margin-left:-34px;
+      width:calc(100% + 34px);
+    }
+    .audience-list .row .body ol.findings li .figure.demo-wide{
+      margin-top:28px;margin-bottom:8px;
+    }
+  }
+  /* Prototype demos — stacked */
+  .video-pair{display:flex;flex-direction:column;gap:24px;margin:20px 0 4px}
+  .audience-list .row .body ol.findings li .video-pair{margin:20px 0 4px}
+  .video-pair .vcell{display:flex;flex-direction:column;min-width:0}
+  .video-pair .vcell .figure{margin:0}
+  .video-pair .vcell .fig-sub{
+    font-family:'DM Sans',var(--f-sans);
+    font-size:14px;line-height:20px;letter-spacing:-0.09px;color:var(--ink-2);
+    margin:10px 0 0;max-width:720px;
+  }
+  .video-pair .vcell .fig-sub b{color:var(--ink);font-weight:600;margin-right:4px}
+  /* Align with the paragraph column (1fr body column of audience-list rows) */
+  .video-pair.fullbleed{
+    margin-left:240px;  /* 200px label col + 40px gap */
+    margin-top:8px;margin-bottom:8px;
+  }
+  @media (max-width:800px){
+    .video-pair.fullbleed{margin-left:0}
+  }
+  /* Figures sitting inside audience-list body need neutralised margin */
+  .audience-list .row .body .figure{margin:32px 0 0}
+  .audience-list .row .body .fig-caption{margin:14px 0 0}
+  .fig-caption{font-family:'DM Sans',var(--f-sans);font-size:12px;line-height:1.4;color:var(--muted);margin:14px 0 0}
+  .fig-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+  .fig-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border:1px solid var(--ink);border-radius:999px;
+    font-size:13px;font-weight:500;color:var(--ink);background:transparent;
+    text-decoration:none;
+    transition:background .2s var(--ease),color .2s var(--ease);
+  }
+  .fig-btn:hover{background:var(--ink);color:#ffffff}
+  .fig-btn svg{width:12px;height:12px;flex-shrink:0}
+  /* Override the audience-list underline + ink color when .fig-btn lives inside it */
+  .audience-list .row .body a.fig-btn{text-decoration:none;color:var(--ink)}
+  .audience-list .row .body a.fig-btn:hover{color:#ffffff}
+  .audience-list .row .body a.fig-btn:hover svg path{stroke:#ffffff}
+
+  /* ============================================================
+     LEFT-SIDE SECTION NAV — sticky, with scroll-spy active state
+  ============================================================ */
+  .page-nav{
+    position:fixed;left:32px;top:50%;transform:translateY(-50%);
+    z-index:40;
+    font-family:'Inter Tight','Inter',system-ui,sans-serif;font-size:12px;
+    max-width:200px;
+  }
+  .page-nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .page-nav .grp{margin-top:2px}
+  .page-nav .grp > a{font-weight:600}
+  .page-nav .sub{
+    list-style:none;margin:6px 0 0 14px;padding:0;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .page-nav a{
+    display:inline-flex;align-items:center;
+    padding:4px 0;
+    color:var(--muted);text-decoration:none;line-height:1.3;
+    transition:color .25s var(--ease), opacity .25s var(--ease);
+    position:relative;
+  }
+  .page-nav a{font-family:'General Sans',var(--f-sans),system-ui,sans-serif}
+  .page-nav a:hover{color:var(--ink)}
+  .page-nav a.is-active{color:var(--ink);font-weight:600}
+  .page-nav .sub a{font-size:11.5px;font-weight:400}
+  .page-nav .sub a.is-active{font-weight:600}
+  @media (max-width:1180px){
+    .page-nav{display:none}
+  }
+
+  /* Demo preview card — image thumbnail + url + CTA */
+  .demo-card{
+    display:flex;gap:14px;align-items:center;
+    margin:14px 0 6px;padding:8px;
+    background:var(--paper, #fff);
+    border:1px solid var(--line);border-radius:14px;
+    text-decoration:none;color:var(--ink);
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+    max-width:480px;
+  }
+  .demo-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(14,13,12,.08);
+    border-color:rgba(14,13,12,.2);
+  }
+  .demo-card__shot{
+    flex-shrink:0;width:120px;aspect-ratio:16/10;
+    background:#f3efe6;border-radius:8px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .demo-card__shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .demo-card__shot.is-empty::after{
+    content:"demo · preview";
+    font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .demo-card__meta{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+  .demo-card__url{
+    font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;
+    color:var(--muted);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .demo-card__cta{
+    font-family:var(--f-display);font-weight:600;font-size:15px;
+    color:var(--ink);letter-spacing:-.005em;
+  }
+
+
+  /* Fig. 03 — Figma diagram export */
+  .figure.figma-shot{
+    aspect-ratio:auto;background:#F9F7F2;overflow:hidden;
+    border:none;border-radius:24px;padding:40px 40px 32px;margin-top:32px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .figure.figma-shot img{
+    display:block;width:100%;height:auto;max-width:1100px;
+  }
+  /* Flush variant — image fills container edge-to-edge with no padding */
+  .figure.figma-shot.flush{
+    padding:0;background:transparent;
+  }
+  .figure.figma-shot.flush img{
+    max-width:none;width:100%;
+  }
+  @media (max-width:700px){
+    .figure.figma-shot{padding:20px 16px;border-radius:18px}
+    .figure.figma-shot.flush{padding:0}
+  }
+
+
+  /* Editor figure (code preview) — desaturated, refined */
+  .figure.editor{background:#0e0d0c;color:#e6e3dc;font-family:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-feature-settings:'liga' 1,'calt' 1;aspect-ratio:16/10}
+  .figure.editor .tab{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #1c1b18;font-size:11px;color:#a8a59c;letter-spacing:.05em;z-index:2;background:#131313}
+  .figure.editor .tab .tri{width:0;height:0;border-left:5px solid #ffd34d;border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .figure.editor .tab .fn{color:#fff;font-weight:600}
+  .figure.editor .tab .who{margin-left:auto;color:#9ec1ff;font-weight:500}
+  .figure.editor .tab .pip{width:7px;height:7px;border-radius:50%;background:#27c93f;box-shadow:0 0 0 3px rgba(39,201,63,.2);animation:pulse 1.6s ease-in-out infinite}
+  .figure.editor .code{position:absolute;top:46px;left:0;right:0;bottom:0;padding:18px 22px 56px;font-size:12.5px;line-height:1.85;overflow:hidden}
+  .figure.editor .row{display:flex;gap:12px}
+  .figure.editor .ln{color:#3f3d39;width:22px;text-align:right;flex-shrink:0}
+  .figure.editor .h{color:#ffd34d}
+  .figure.editor .c{color:#7b766c}
+  .figure.editor .k{color:#9ec1ff}
+  .figure.editor .n{color:#fff}
+  .figure.editor .g{color:#5ed383}
+  .figure.editor .code.typing .row{opacity:0;transform:translateX(-4px)}
+  .figure.editor .code.typing.go .row{animation:type-reveal .32s ease-out forwards}
+  @keyframes type-reveal{to{opacity:1;transform:none}}
+  .figure.editor .code.tree{white-space:pre;font-size:12px;line-height:1.9;padding:24px 28px 28px;tab-size:2}
+
+  /* Fig.01 — simple looping scroll: scroll to bottom, then restart from top (no reverse) */
+  .figure.editor .code.scroll{padding:0 22px 0;display:block}
+  .figure.editor .code.scroll .scroll-track{
+    padding:18px 0 56px;
+    animation:tokens-scroll 18s linear infinite;
+  }
+  @keyframes tokens-scroll{
+    0%, 6%   { transform:translateY(0); }
+    100%     { transform:translateY(-540px); }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .figure.editor .code.scroll .scroll-track{animation:none}
+  }
+
+  /* Repo branching diagram (Step 04) — horizontal L→R hierarchy */
+  .figure.branch{
+    aspect-ratio:auto;background:#F9F7F2;overflow:hidden;
+    border:none;border-radius:32px;padding:56px 48px;
+    font-family:'Inter',system-ui,sans-serif;
+  }
+  .figure.branch svg.btree{
+    display:block;width:100%;height:auto;max-width:900px;margin:0 auto;
+  }
+  .figure.branch svg.btree text{
+    fill:#002536;font-size:16px;font-weight:500;letter-spacing:-.005em;
+    opacity:0;transition:opacity .45s linear;
+  }
+  .figure.branch svg.btree text.shown{opacity:1}
+  .figure.branch svg.btree text.dim{opacity:.35}
+  .figure.branch svg.btree path{
+    fill:none;stroke:#41A7D7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    visibility:hidden;
+    transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1),opacity .45s linear;
+  }
+  .figure.branch svg.btree path.measured{visibility:visible}
+  .figure.branch svg.btree path.drawn{stroke-dashoffset:0 !important}
+  .figure.branch svg.btree path.dim{opacity:.35}
+  .figure.branch svg.btree.no-anim text,
+  .figure.branch svg.btree.no-anim path{transition:none !important}
+  .figure.branch svg.btree .fade{transition:opacity .5s linear}
+  .figure.branch svg.btree.whiteout text,
+  .figure.branch svg.btree.whiteout path{opacity:0 !important}
+
+  /* Mobile: collapse to vertical stack, skip animation */
+  @media (max-width:700px){
+    .figure.branch{padding:32px 20px}
+    .figure.branch svg.btree{display:none}
+    .figure.branch .btree-stack{display:block}
+  }
+  .figure.branch .btree-stack{display:none;font-family:'Inter',system-ui,sans-serif;color:#002536}
+  .figure.branch .btree-stack .r0{font-size:15px;font-weight:500;margin:0 0 14px}
+  .figure.branch .btree-stack ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #41A7D7}
+  .figure.branch .btree-stack li{font-size:14px;font-weight:500;padding:6px 0}
+  .figure.branch .btree-stack li > ul{margin-top:4px;padding-left:16px}
+
+  @media (prefers-reduced-motion:reduce){
+    .figure.branch svg.btree text{opacity:1 !important;transition:none !important}
+    .figure.branch svg.btree path{visibility:visible !important;stroke-dashoffset:0 !important;transition:none !important}
+  }
+
+  /* legacy tree styles kept for backwards compat (unused) */
+  .figure.tree{
+    aspect-ratio:auto;background:#FFFFFF;overflow:visible;
+    border:none;border-radius:32px;padding:44px 48px;
+  }
+  .figure.tree pre{
+    margin:0;white-space:pre;
+    font-family:var(--f-mono);
+    font-size:13px;line-height:2.1;color:var(--ink);
+    tab-size:2;overflow-x:auto;
+  }
+  .figure.tree .root{font-weight:600}
+  .figure.tree .anchor{font-weight:600}
+  .figure.tree .br{color:#B8CAD4}
+  .figure.tree .cmt{color:var(--muted)}
+  @media (max-width:800px){
+    .figure.tree{padding:28px 22px;border-radius:24px}
+    .figure.tree pre{font-size:11px;line-height:2}
+  }
+  .figure.editor .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;border:1px solid rgba(255,255,255,.2);vertical-align:-1px}
+  .figure.editor .caret{display:inline-block;width:7px;height:14px;background:#9ec1ff;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+  .figure.editor .agent{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:10px;color:#fff;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase}
+  .figure.editor .agent .pip{width:6px;height:6px;border-radius:50%;background:#9ec1ff;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes blink{50%{opacity:0}}
+
+  /* Pull quote */
+  .pull{
+    padding:60px 0;text-align:left;
+  }
+  .pull q{
+    display:block;font-family:var(--f-display);font-weight:500;
+    font-size:clamp(24px,3vw,40px);line-height:1.2;letter-spacing:-.02em;
+    max-width:24ch;margin:0;color:var(--ink);quotes:"" "";
+  }
+  .pull q::before,.pull q::after{content:""}
+  .pull .attrib{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:20px}
+
+  /* Stats */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+    padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  @media (max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:32px 24px}}
+  .stat .num{font-family:var(--f-display);font-weight:500;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+  .stat .lbl{font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:10px}
+
+  /* Next project — with thumbnail */
+  .next-cta{padding:96px 0 100px}
+  .next-cta .eyebrow{font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);margin:0 0 28px;text-align:center}
+  .next-card{
+    display:flex;flex-direction:column;align-items:center;gap:28px;
+    max-width:960px;margin:0 auto;text-decoration:none;color:inherit;
+  }
+  .next-thumb{
+    display:block;border-radius:16px;overflow:hidden;
+    aspect-ratio:16/10;width:100%;max-width:456px;
+    transition:transform .35s var(--ease);
+  }
+  .next-card:hover .next-thumb{transform:translateY(-4px)}
+  .next-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .next-meta{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .next-meta h2{
+    font-family:var(--f-display);font-weight:500;color:var(--ink);
+    font-size:clamp(20px,2.2vw,26px);line-height:1.25;letter-spacing:-.012em;
+    margin:0;text-wrap:balance;
+  }
+  .next-arrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--f-display);font-weight:500;font-size:13px;color:var(--ink);
+    position:relative;
+  }
+  .next-arrow svg{width:13px;height:13px;transition:transform .25s var(--ease)}
+  .next-card:hover .next-arrow svg{transform:translate(3px,-3px)}
+  .next-arrow::after{
+    content:"";position:absolute;left:0;right:20px;bottom:-2px;
+    border-bottom:1px solid var(--ink);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+  }
+  .next-card:hover .next-arrow::after{transform:scaleX(1)}
+
+  .foot{
+    padding:32px 0;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none}
+    .lp-scroll img{animation:none}
+  }
+
+  /* Headings in General Sans; page title at the same size as section headings */
+  .p-hero h1,h2.sec,.sec,.chap h3,.approach-block h4{
+    font-family:'General Sans',var(--f-display),system-ui,sans-serif;font-weight:600}
+  .p-hero h1{font-size:16px;line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
+
+  /* Date line sits under the page title */
+  .p-hero h1{margin:0 0 6px}
+  .p-hero h1 + .tagline{margin:0 0 24px;font-family:var(--f-sans)}
+
+  /* Small grey labels and eyebrows in the body font (Inter) */
+  .meta-strip .m-lbl,.two-col .col .m-lbl,.audience-list .row .lbl,.reflection .lbl,.sec-label,
+  .stats-block .stats-label,.stat .lbl,.example-stat__lbl,.next-cta .eyebrow,.eyebrow{font-family:var(--f-sans)}
+  /* Modal spec tabs (desktop / mobile) */
+  .spec-tabs{display:flex;width:fit-content;gap:2px;padding:3px;margin:20px 0 12px;border-radius:999px;background:rgba(0,37,54,.06)}
+  .spec-tabs button{font:500 13px/18px var(--f-sans);color:var(--muted,#6b6b6b);background:none;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .spec-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .spec-tabs button:focus-visible{outline:2px solid var(--air-blue,#41A7D7);outline-offset:2px}
+  ol.findings li [role=tabpanel] > .figure.figma-shot{margin-top:0}
+  /* Loading scenarios: a vertical picker — long labels + durations read better as rows than as tabs */
+  .scn-list{display:flex;flex-direction:column;margin:20px 0 16px;background:#fff;border-radius:16px;padding:4px}
+  .scn-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:500 14px/20px var(--f-sans);color:var(--muted,#6b6b6b);background:none;border:0;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .scn-list button + button{margin-top:2px}
+  .scn-list button[aria-selected="true"]{background:rgba(0,37,54,.06);color:var(--ink)}
+  .scn-list button:hover{color:var(--ink)}
+  .scn-list button:focus-visible{outline:2px solid var(--air-blue,#41A7D7);outline-offset:-2px}
+  .scn-list .scn-dur{flex:none;font-size:13px;color:var(--muted,#6b6b6b);font-variant-numeric:tabular-nums}
+  .audience-list .row .body ol.findings li .li-para{margin:28px 0 0}
+  .audience-list .row .body ol.findings li .load-panel .figure.video{margin-top:0}
+  /* Fig. 09 — a markdown file shown as source */
+  .audience-list .row > *{min-width:0}
+  .figure.editor.md-file{aspect-ratio:auto;position:relative;min-width:0;max-width:100%}
+  .figure.editor.md-file .tab{position:static}
+  .figure.editor.md-file .tab .fn{white-space:nowrap}
+  .figure.editor.md-file .tab .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  @media (max-width:640px){.figure.editor.md-file .tab .who{display:none}}
+  .figure.editor.md-file .code{position:static;padding:22px 18px 24px 10px;font-size:12px;line-height:1.7;overflow-x:auto}
+  .figure.editor.md-file .mdr{display:flex;gap:12px}
+  .figure.editor.md-file .mdr > span:last-child{white-space:pre-wrap;min-width:0}
+  .figure.editor.md-file .mdr.tbl > span:last-child{white-space:pre}
+  .audience-list .row .body ol.findings li > .figure.editor.md-file{margin:20px 0 0 -34px;width:calc(100% + 34px);max-width:none}
+  /* light theme for the .md excerpt (GitHub-light style colours) */
+  .figure.editor.md-file{background:#fff;color:#1F2328;box-shadow:none}
+  .figure.editor.md-file .tab{background:#fff;border-bottom:1px solid #EAECEF;color:#6E7781}
+  .figure.editor.md-file .tab .fn{color:#1F2328}
+  .figure.editor.md-file .tab .tri{border-left-color:#8250DF}
+  .figure.editor.md-file .ln{color:#8C959F}
+  .figure.editor.md-file .h{color:#CF222E}
+  .figure.editor.md-file .c{color:#6E7781}
+  .figure.editor.md-file .k{color:#1F2328}
+  .figure.editor.md-file .n{color:#8250DF;font-weight:400}
+  .figure.editor.md-file .g{color:#1F2328}
+  .figure.editor.md-file .q{color:#953800}
+  .figure.editor.md-file .p{color:#8C959F}
+  .figure.editor.md-file .cd{color:#0550AE}
+  .figure.editor.md-file .st{color:#0A3069}
+  /* Shipped products list (For designer + PMs, point 2) */
+  .audience-list .row .body ol.findings li .ship-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .audience-list .row .body ol.findings li .ship-list li{padding-left:16px;counter-increment:none;position:relative}
+  .audience-list .row .body ol.findings li .ship-list li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--muted,#8a8a8a)}
+  .ext-link{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:rgba(0,37,54,.25);text-underline-offset:3px;transition:text-decoration-color .15s}
+  .ext-link:hover{text-decoration-color:currentColor}
+  .ext-link svg{width:12px;height:12px;flex:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Mobile: figures inside numbered findings break out of the 34px list indent */
+  /* Figures, captions, tabs and pickers inside numbered findings span the full column (left edge = column edge), on every screen size */
+  .audience-list .row .body ol.findings li > :is(.video-pair,.figure,.fig-caption,[role=tabpanel],.demo-wide-caption,.demo-wide-actions){
+    margin-left:-34px;width:calc(100% + 34px);
+  }
+  .audience-list .row .body ol.findings li > .spec-tabs{margin-left:-34px}
+  .audience-list .row .body ol.findings li > .scn-list{margin-left:-34px;width:calc(100% + 34px)}
+  .audience-list .row .body ol.findings li > .li-para{margin-left:-34px;width:calc(100% + 34px)}
+  /* Fig. 08 — handwritten design review (notes live on the page, not in the image) */
+  @font-face{font-family:'Reenie Beanie';src:url(../assets/reenie-beanie-latin-400.woff2) format('woff2');font-display:swap}
+  .audience-list .row .body ol.findings li > .crit{position:relative;margin:28px 0 0 -34px;width:calc(100% + 34px)}
+  .crit .fig-caption{margin-left:0;width:auto}
+  .crit-stage{position:relative;background:#fff;border-radius:32px;overflow:visible}
+  .crit-stage img{display:block;width:100%;height:auto}
+  /* phone shown at 75% of the column so the figure isn't too tall; white space around it */
+  .crit-shot{position:relative;width:75%;margin:0 auto}
+  .crit-pins{position:absolute;inset:0;pointer-events:none}
+  .crit-pin{position:absolute;display:grid;place-items:center;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#000;color:#fff;font:600 11px/1 var(--f-sans);font-style:normal}
+  .crit-notes{position:absolute;top:0;bottom:0;left:calc(116.67% + 34px);width:360px}
+  .crit-note{position:absolute;left:0;display:flex;align-items:baseline;gap:8px;transform:translateY(-50%);font:26px/1 'Reenie Beanie',cursive;color:#C8325A;white-space:nowrap}
+  .crit .crit-num{font-weight:400;color:inherit;flex:none;min-width:14px}
+  .crit-list{display:none}
+  /* Not enough room beside the column: number the circles, list the notes under the image */
+  @media (max-width:1359px){
+    .crit-notes{display:none}
+    .crit-shot{width:85%}
+    .crit-pin{width:16px;height:16px;margin:-8px 0 0 -8px;font-size:10px}
+    .audience-list .row .body ol.findings li .crit-list{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+    .audience-list .row .body ol.findings li .crit-list li{display:flex;align-items:baseline;gap:8px;padding:0;counter-increment:none;color:#C8325A;font:22px/1.2 'Reenie Beanie',cursive}
+    .audience-list .row .body ol.findings li .crit-list li::before{content:none}
+  }
+  /* No shadow on the nav pill */
+  .top-nav{box-shadow:none !important}
+
+  /* ===== AIR demo site case study — page-specific pieces ===== */
+  .p-hero .figure.ds-figure.demo-site{margin-top:28px}
+  .p-hero .fig-actions{margin-top:12px}
+  .cs-points{margin:16px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+  .cs-points li{padding-left:2px}
+  .cs-points + p,.cs-prio + .cs-table-wrap{margin-top:24px}
+  .cs-points li::marker{color:var(--ink-3, #8a8a8a)}
+  .cs-table-wrap{margin:20px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .cs-table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px;line-height:18px}
+  .cs-table th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.12);white-space:nowrap}
+  .cs-table td{vertical-align:top;padding:12px;border-bottom:1px solid rgba(0,0,0,.08)}
+  .cs-table td:first-child{font-weight:500;width:32%}
+  .cs-table tr.is-pick td{background:rgba(255,214,10,.14)}
+  .cs-muted{color:#798B95;font-weight:400}
+  .cs-prio{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .cs-prio li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:baseline}
+  .cs-prio .pri{font:600 11px/1 'Inter',system-ui,sans-serif;padding:4px 0;border-radius:6px;text-align:center}
+  .cs-prio .p0{background:#FDE2E2;color:#B42318}
+  .cs-prio .p1{background:#FEEBD3;color:#B54708}
+  .cs-prio .p2{background:#FEF6C7;color:#8A6D00}
+  .figure.cs-img{margin:28px 0 0;border-radius:16px;overflow:hidden;background:#F7F7F7}
+  .figure.cs-img{aspect-ratio:auto !important;height:auto !important;padding:0 !important}
+  .figure.cs-img img{position:static !important;width:100% !important;height:auto !important;display:block;object-fit:initial !important}
+  .cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
+  .cs-pair .figure.cs-img{margin:0}
+  @media (max-width:640px){.cs-pair{grid-template-columns:1fr}}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="../index.html">Rachel Wong</a>
+  <button type="button" class="nav-menu-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+    <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <div class="nav-items" id="navMenu">
+    <a class="nav-ext" href="https://www.linkedin.com/in/cheuk-yiu-rachel-wong/" target="_blank" rel="noopener noreferrer">LinkedIn<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+    <a class="nav-cta nav-resume" href="../resume.pdf" download="Rachel-Wong-Resume.pdf" aria-label="Download resume">Resume<svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M7 2v7.5M3.5 6.5L7 10l3.5-3.5M2.5 12h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>
+
+<!-- Email-copied feedback pill -->
+<div id="email-toast" class="email-toast" aria-hidden="true">
+  <span class="lbl">email copied</span>
+  <span class="dots"><span></span><span></span><span></span></span>
+</div>
+
+<!-- LHS scroll-spy section nav -->
+<aside class="page-nav" id="pageNav" aria-label="On-page navigation">
+  <ol>
+    <li><a href="#background" data-spy>Background</a></li>
+    <li class="grp">
+      <a href="#step-01" data-spy>About the demo site</a>
+      <ol class="sub">
+        <li><a href="#step-01" data-spy>1. The problem</a></li>
+        <li><a href="#step-02" data-spy>2. Stakeholders</a></li>
+        <li><a href="#step-03" data-spy>3. Options and decision</a></li>
+        <li><a href="#step-04" data-spy>4. Phased roadmap</a></li>
+      </ol>
+    </li>
+    <li><a href="#step-05" data-spy>Impact and result</a></li>
+    <li><a href="#reflection" data-spy>Final thoughts</a></li>
+  </ol>
+</aside>
+
+<section class="p-hero" id="background">
+  <div class="wrap">
+    <h1>AIR product demo site</h1>
+    <p class="tagline">Apr 2026 — Dec 2026</p>
+
+    <div class="figure ds-figure demo-site" aria-label="AIR demo site">
+      <div class="lp-bar">
+        <span class="b"></span><span class="b"></span><span class="b"></span>
+        <span class="url">demo.air3.com</span>
+      </div>
+      <div class="lp-scroll ds-stage">
+        <img class="ds-landing" src="../assets/air-demo-site.webp" alt="demo.air3.com: Discover AIR Kit product capabilities, with cards for user onboarding, data monetization, agentic commerce and wallets &amp; payments.">
+        <iframe class="ds-live demo-live" src="https://demo.air3.com/" data-w="1120" title="AIR demo site, overview page" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+    <div class="fig-actions">
+      <a class="fig-btn" href="https://demo.air3.com/" target="_blank" rel="noopener">
+        Visit the demo site
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="p-intro">
+      <p>
+        AIR is a modular infrastructure product that lets business partners
+        embed identity verification, fintech services and customizable loyalty
+        programs through a single integration. Since AIR Kit launched in Aug
+        2025, the team has reached a 700M+ user network and 20+ signed business
+        partners including SK Planet and UMHL.
+      </p>
+      <p>
+        <b>North star:</b> enable business partners to independently discover,
+        understand and experience the value of AIR.
+      </p>
+    </div>
+    <div class="meta-strip">
+      <div><div class="m-lbl">Role</div><div class="m-val">Product designer</div></div>
+      <div><div class="m-lbl">Team</div><div class="m-val">BD team, product managers and engineers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Step 01 — Problem -->
+<section id="step-01">
+  <div class="wrap">
+    <article class="chap">
+      <header class="chap-head">
+        <div class="chap-no">Step<b>01</b>Problem</div>
+        <h3>1. Demonstrating an infrastructure product that is still being built</h3>
+      </header>
+      <div class="chap-body">
+        <p>
+          It was difficult for BD to demonstrate the business value of an
+          infrastructure product while the product is still under development.
+          Why this is a good problem to solve:
+        </p>
+        <ol class="cs-points">
+          <li><b>Opportunity cost of resources.</b> In Q4 2025, design created
+            30+ bespoke demos to support business pitches that required 90+ hours
+            of design effort, alongside recurring support from Product and
+            Engineering. These resources could be spent to accelerate actual
+            product delivery.</li>
+          <li><b>Scalability.</b> As the product go-live date gets closer, it is
+            expected that BD will have a growing demand in preparing different
+            pitches, hence the time and effort spent on preparation will only
+            escalate.</li>
+          <li><b>Standardization of output.</b> Even though each demo requires
+            some customization, the demo materials can be repetitive and
+            generalized by different templates.</li>
+        </ol>
+      </div>
+      <figure class="figure cs-img">
+        <img src="../assets/demo-site/fig1-figma-demos.webp" width="1600" height="1100" loading="lazy" alt="A Figma canvas of bespoke partner demos: rows of prototype screens for verify flows, joined by prototype connection lines.">
+      </figure>
+      <p class="fig-caption">Fig. 01: Custom demos built on Figma</p>
+    </article>
+  </div>
+</section>
+
+<!-- Step 02 — Stakeholders -->
+<section id="step-02">
+  <div class="wrap">
+    <article class="chap">
+      <header class="chap-head">
+        <div class="chap-no">Step<b>02</b>Stakeholders</div>
+        <h3>2. Different teams, different concerns</h3>
+      </header>
+      <div class="chap-body">
+        <p>
+          Different stakeholders have different interests and concerns, and the
+          challenge was how to resolve the conflict among them.
+        </p>
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead><tr><th>Stakeholders</th><th>Interests</th><th>Concerns</th></tr></thead>
+            <tbody>
+              <tr><td>BD team members</td><td>Deliver quality pitches to secure the partnerships</td><td>Unable to deliver quality demos, which impacts the business partnerships</td></tr>
+              <tr><td>Design, Product and Engineering</td><td>Focus on core product delivery</td><td>Distractions from other topics/issues which impact product delivery</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="cs-points">
+          <li><b>Feedback collection.</b> Shadowed BD meetings and observed
+            interactions between BD and partners. Interviewed each BD member 1:1
+            on pitch pain points and partner needs. Mapped Product and
+            Engineering's demo workload.</li>
+          <li><b>Competitor research.</b> Studied how competitors deliver
+            business demos, e.g. Sumsub, Privy and Plaid.</li>
+          <li><b>Ideation.</b> Consolidated findings from competitor research and
+            proposed options with design samples.</li>
+          <li><b>Stakeholder alignment.</b> Explained my preference to the wider
+            team for internal alignment (option 4).</li>
+        </ol>
+      </div>
+      <figure class="figure cs-img">
+        <img src="../assets/demo-site/fig2-whiteboard.webp" width="1600" height="1200" loading="lazy" alt="Whiteboard sketch of the demo site information architecture from a feedback session with the Product team.">
+      </figure>
+      <p class="fig-caption">Fig. 02: Feedback session with Product team on demo IA</p>
+    </article>
+  </div>
+</section>
+
+<!-- Step 03 — Options -->
+<section id="step-03">
+  <div class="wrap">
+    <article class="chap">
+      <header class="chap-head">
+        <div class="chap-no">Step<b>03</b>Decision</div>
+        <h3>3. Options and the decision</h3>
+      </header>
+      <div class="chap-body">
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead><tr><th>Options</th><th>Pros</th><th>Cons</th></tr></thead>
+            <tbody>
+              <tr><td>1. Bespoke Figma demos<br><span class="cs-muted">Tailored to each partner with custom theming</span></td><td>Customizable</td><td>Heavy workload on designer, so not scalable. Minimal interactive experience</td></tr>
+              <tr><td>2. PM walkthroughs<br><span class="cs-muted">Ready-made HTML materials by product managers for internal product discussions</span></td><td>No extra workload from each team</td><td>Not customizable. No interactive experience</td></tr>
+              <tr><td>3. Existing sandbox<br><span class="cs-muted">A legacy sandbox with minimal features like login and transactions (similar to Privy's)</span></td><td>No extra workload from each team. Scalable. Interactive experience</td><td>Not customizable. Risk exposure on undisclosed info</td></tr>
+              <tr class="is-pick"><td>4. Use-case wrapped demo site ⭐️</td><td>One-off effort to build. Scalable. Interactive experience</td><td>Not customizable (for initial build)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The 30 bespoke demos actually revealed 3 overlapping use cases (14 KYC,
+          10 age verification, 6 membership status). The demo site is hence a
+          generalized, step-by-step walkthrough with fictional companies to make
+          the experience easy to follow.
+        </p>
+        <p><b>Key decisions</b></p>
+        <ol class="cs-points">
+          <li><b>BD can run common pitches without waiting on a custom demo.</b>
+            Custom demos look the most credible but involved too much team
+            resources. To incentivize BD moving away from them, I did competitor
+            research and explained the dependency issue to propose preferred
+            options.</li>
+          <li><b>Simulate AIR experience at the start, and run on the live
+            product later.</b> Simulated flows could ship in 2 weeks with no
+            dependency on Engineering, while live flows felt more credible but
+            were tied to the implementation timeline.</li>
+          <li><b>Explain complex concepts, keep simple features lightweight.</b>
+            Concepts like reusable credentials are hard to grasp for someone new,
+            so there are step-by-step explanations, while straightforward
+            features come with minimal guidance.</li>
+        </ol>
+        <p><b>How I de-risked the demo site idea</b></p>
+        <ol class="cs-points">
+          <li><b>MVP approach.</b> A phased rollout with an MVP as a validation
+            step, scoped to 3 recurring use cases, followed by feedback
+            collection.</li>
+          <li><b>Effort control.</b> A lightweight build, time-boxed to 2 weeks,
+            with no engineering resources involved so it wouldn't impact the core
+            product delivery.</li>
+          <li><b>Feedback for future phases.</b> Since the MVP launch, I have used
+            BD and partner feedback and tracking data to shape each
+            iteration.</li>
+        </ol>
+      </div>
+      <div class="cs-pair">
+        <figure class="figure cs-img"><img src="../assets/demo-site/fig3-v11.webp" width="1600" height="1138" loading="lazy" alt="Demo site v1.1: AIR Credentials use-case demo with tier-based travel rewards and a mascot card."></figure>
+        <figure class="figure cs-img"><img src="../assets/demo-site/fig4-v11-walkthrough.webp" width="1600" height="1138" loading="lazy" alt="Demo site v1.1 guided walkthrough: a fictional company, Spendify, asks to verify the user with AIR."></figure>
+      </div>
+      <p class="fig-caption">Fig. 03: Demo site v1.1 (left) and its guided walkthrough (right)</p>
+    </article>
+  </div>
+</section>
+
+<!-- Step 04 — Roadmap -->
+<section id="step-04">
+  <div class="wrap">
+    <article class="chap">
+      <header class="chap-head">
+        <div class="chap-no">Step<b>04</b>Roadmap</div>
+        <h3>4. A phased roadmap</h3>
+      </header>
+      <div class="chap-body">
+        <p>
+          I split delivery into different phases, with an MVP to free up team
+          resources with the necessary scope, then gradually expanded to full
+          product coverage.
+        </p>
+        <ul class="cs-prio">
+          <li><span class="pri p0">P0</span><span><b>Cover recurring use cases as a reusable solution.</b> It signals a repeating demand from business partners that contributes to potential revenue.</span></li>
+          <li><span class="pri p0">P0</span><span><b>Reduce dependency on the core development team.</b> Growing pitch requests were pulling Product and Design away from core delivery.</span></li>
+          <li><span class="pri p1">P1</span><span><b>Self-served capability.</b> Enable partners to explore and pick relevant solutions from AIR for an end-to-end interactive experience.</span></li>
+          <li><span class="pri p2">P2</span><span><b>Customization based on client needs.</b> Adding relevant context to deepen partners' engagement in their respective business cases.</span></li>
+        </ul>
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead><tr><th>Phase</th><th>Timing</th><th>Scope</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td>✅ v1.1 MVP for internal alignment</td><td>Apr 2026<br><span class="cs-muted">2 weeks</span></td><td>Self-served capability on the 3 most needed AIR features (3 demos). Quick launch to gather first-hand feedback from BD and partners, and iterate accordingly.</td><td>P0 &amp; P1 (partly, narrow scope)</td></tr>
+              <tr><td>⏸️ Parked</td><td>May – Jul 2026</td><td>Paused while I worked on higher-priority projects.</td><td>—</td></tr>
+              <tr><td>🚧 v1.2 feature expansion and design improvement</td><td>Aug – Oct 2026<br><span class="cs-muted">6 weeks</span></td><td>Extended to all key features (11 demos), including AIR Money and live product demos. Data tracking on user funnels, clicks and other interactions for future improvements.</td><td>P0 &amp; P1</td></tr>
+              <tr><td>🔜 v1.3 continuous improvement</td><td>Nov – Dec 2026<br><span class="cs-muted">6 weeks</span></td><td>Towards a final version that lets clients self-serve all product offerings and customize the demo experience.</td><td>P0 &amp; P1 &amp; P2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          P2 will be addressed after v1.2. It could have been included in v1.2 as
+          a quick POC, but I decided to kick it off only after confirming with
+          Engineering on FE customization capabilities.
+        </p>
+      </div>
+      <div class="cs-pair">
+        <figure class="figure cs-img"><img src="../assets/demo-site/fig5-v12-capabilities.webp" width="1600" height="1632" loading="lazy" alt="Demo site v1.2: Discover AIR Kit product capabilities, with more use cases available."></figure>
+        <figure class="figure cs-img"><img src="../assets/demo-site/fig6-v12-live.webp" width="1600" height="1430" loading="lazy" alt="Demo site v1.2: Try it live, with live product demos for membership, hotel bundles, bank accounts and bike booking."></figure>
+      </div>
+      <p class="fig-caption">Fig. 04: Demo site v1.2, with more use cases (left) and live product demos (right)</p>
+    </article>
+  </div>
+</section>
+
+<!-- Step 05 — Impact -->
+<section id="step-05">
+  <div class="wrap">
+    <article class="chap">
+      <header class="chap-head">
+        <div class="chap-no">Step<b>05</b>Impact</div>
+        <h3>Impact and result</h3>
+      </header>
+      <div class="chap-body">
+        <p>
+          The MVP was shipped in April 2026 by Design in 2 weeks, and v1.2 was
+          built for showcase at TOKEN2049 in early Oct 2026.
+        </p>
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <thead><tr><th>Metric</th><th>How it is measured</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>Adoption <span class="cs-muted">(primary)</span></td><td>% of relevant pitches completed using the solution without further support</td><td><b>76%</b> (19 of 25 pitches). Bespoke demo requests dropped from 30 to 5 in Q2 2026</td></tr>
+              <tr><td>Cost saving</td><td># of cross-team man-hours saved from preparing demos</td><td><b>105+ hours</b>: ~75 for Design to prepare bespoke demos, ~30 for Product to shadow BD pitches</td></tr>
+              <tr><td>Revenue generation</td><td>% of partners secured among all partners that reached out</td><td><b>~30%</b> of partners signed an MOU in Q2 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="reflection" id="reflection">
+        <div class="lbl">Final thoughts</div>
+        <div class="body">
+          <p>
+            From this project I realized I naturally like to be responsive and
+            solve problems quickly. Working in the fast-moving crypto and Web3
+            space has trained me to adapt and change quickly (it is both good and
+            bad). Before jumping into a solution, I should step back and look at
+            the bigger picture. Likewise, I could have spotted the recurring
+            pattern much earlier when reworking custom demos, which pulled me
+            away from my original design priorities.
+          </p>
+          <p>
+            With AI tools making building even faster, being intentional becomes
+            especially important for me as a designer: always question the
+            problem, challenge assumptions, and explore alternatives first.
+          </p>
+          <p>
+            Going forward, I will keep a weekly log of incoming requests and
+            deliverables to see the bigger picture, prioritize tasks which bring
+            the most value, and actively reach out to people from different teams
+            to spot bigger problems or patterns to address.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="next-cta">
+  <div class="wrap">
+    <p class="eyebrow">Up next</p>
+    <a class="next-card" href="air-kit.html" aria-label="Read AIR Kit case study">
+      <div class="next-thumb" style="background:#F2F2F2"><img src="../air-kit-screens.png" alt="AIR Kit identity and wallet UI screens" loading="lazy"></div>
+      <div class="next-meta">
+        <h2>Building AIR Kit: a reusable SDK for onboarding, credentials, and identity checks</h2>
+        <span class="next-arrow">View project<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Typing reveal for the tokens.md editor figure
+  document.querySelectorAll('.figure.editor .code.typing').forEach(code=>{
+    const rows = code.querySelectorAll('.row');
+    rows.forEach((r,i)=>{ r.style.animationDelay = (0.15 + i*0.11) + 's'; });
+    const typeIO = new IntersectionObserver((es,obs)=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          code.classList.add('go');
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:.35});
+    typeIO.observe(code);
+  });
+
+  // Branching diagram — horizontal L→R tree with looping timeline
+  (function(){
+    const svg = document.getElementById('btree');
+    if(!svg) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const isMobile = window.matchMedia('(max-width:700px)').matches;
+
+    const allPaths = [...svg.querySelectorAll('path')];
+    const allTexts = [...svg.querySelectorAll('text')];
+
+    // Measure each path and set dash offsets so lines start hidden
+    allPaths.forEach(el=>{
+      try{
+        const len = Math.ceil(el.getTotalLength());
+        el.style.strokeDasharray = len;
+        el.style.strokeDashoffset = len;
+        el.classList.add('measured');
+      }catch(e){}
+    });
+
+    // Reduced motion / mobile: show final state, no animation
+    if(reduced || isMobile){
+      allPaths.forEach(el=>{ el.style.strokeDashoffset=0; el.classList.add('drawn'); });
+      allTexts.forEach(el=>el.classList.add('shown'));
+      return;
+    }
+
+    const $ = (sel)=> svg.querySelector(sel);
+    const $$ = (sel)=> [...svg.querySelectorAll(sel)];
+
+    const showPath = (el)=>{ el.style.strokeDashoffset = 0; el.classList.add('drawn'); };
+    const hidePath = (el)=>{
+      const len = el.style.strokeDasharray || el.getTotalLength();
+      el.style.strokeDashoffset = len;
+      el.classList.remove('drawn');
+    };
+    const showText = (el)=> el.classList.add('shown');
+    const hideText = (el)=> el.classList.remove('shown');
+
+    const wait = (ms)=> new Promise(r=> setTimeout(r,ms));
+
+    // Children of packages (level-3)
+    const pkChildren = [
+      {path:'.p-pk-c1', text:'t-l3[data-parent="packages"]:nth-of-type(1)'},
+    ];
+
+    const reset = ()=>{
+      // Freeze transitions so paths snap back to hidden without animating (shrinking).
+      svg.classList.add('no-anim');
+      svg.classList.remove('whiteout');
+      allTexts.forEach(hideText);
+      allTexts.forEach(t=> t.classList.remove('dim'));
+      allPaths.forEach(hidePath);
+      allPaths.forEach(p=> p.classList.remove('dim'));
+      // Force reflow so the snapped state is committed before transitions re-enable.
+      void svg.getBoundingClientRect();
+      svg.classList.remove('no-anim');
+    };
+
+    async function runOnce(){
+      reset();
+      // 0.0s — root label
+      await wait(50);
+      showText($('.t-root'));
+
+      // 0.4s — root stub + vertical trunk stroke downward
+      await wait(400);
+      showPath($('.p-root'));
+      await wait(60);
+      showPath($('.p-root-trunk'));
+
+      // 0.8s — col2 children reveal one by one (packages, docs, stories, AGENTS.md)
+      await wait(500); // trunk draw finishes
+      const col2 = [
+        ['.p-to-packages', '.t-l2[data-branch="packages"]'],
+        ['.p-to-docs',     '.t-l2[data-branch="docs"]'],
+        ['.p-to-stories',  '.t-l2:nth-of-type(7)'], // stories (7th text in document order)
+        ['.p-to-agents',   '.t-l2:nth-of-type(8)'], // AGENTS.md (8th)
+      ];
+      // simpler: collect level-2 texts in DOM order
+      const l2texts = $$('.t-l2');
+      const col2Stubs = ['.p-to-packages','.p-to-docs','.p-to-stories','.p-to-agents'];
+      for(let i=0;i<col2Stubs.length;i++){
+        showPath($(col2Stubs[i]));
+        await wait(90);
+        showText(l2texts[i]);
+        await wait(120 - 90);
+      }
+
+      // 1.6s — packages sub-trunk + children
+      await wait(200);
+      showPath($('.p-pk-out'));
+      await wait(80);
+      showPath($('.p-pk-trunk'));
+      await wait(420);
+      const pkTexts = $$('.t-l3[data-parent="packages"]');
+      const pkStubs = ['.p-pk-c1','.p-pk-c2'];
+      for(let i=0;i<pkStubs.length;i++){
+        showPath($(pkStubs[i]));
+        await wait(80);
+        showText(pkTexts[i]);
+        await wait(60);
+      }
+
+      // 2.4s — docs sub-trunk + children
+      await wait(200);
+      showPath($('.p-dc-out'));
+      await wait(80);
+      showPath($('.p-dc-trunk'));
+      await wait(500);
+      const dcTexts = $$('.t-l3[data-parent="docs"]');
+      const dcStubs = ['.p-dc-c1','.p-dc-c2','.p-dc-c3','.p-dc-c4','.p-dc-c5','.p-dc-c6'];
+      for(let i=0;i<dcStubs.length;i++){
+        showPath($(dcStubs[i]));
+        await wait(70);
+        showText(dcTexts[i]);
+        await wait(50);
+      }
+
+      // 4.8s — hold at full state
+      await wait(700);
+
+      // 5.4s — dim level-3 leaves + their connectors; backbone stays
+      const l3Texts = $$('.t-l3');
+      const l3Paths = [
+        '.p-pk-out','.p-pk-trunk','.p-pk-c1','.p-pk-c2',
+        '.p-dc-out','.p-dc-trunk','.p-dc-c1','.p-dc-c2','.p-dc-c3','.p-dc-c4','.p-dc-c5','.p-dc-c6'
+      ].map(s=> $(s));
+      l3Texts.forEach(t=> t.classList.add('dim'));
+      l3Paths.forEach(p=> p.classList.add('dim'));
+      await wait(900);
+
+      // 6.5s — whiteout everything, then restart
+      svg.classList.add('whiteout');
+      await wait(600);
+    }
+
+    async function loop(){
+      while(true){
+        await runOnce();
+      }
+    }
+
+    // Start animation on scroll (when figure becomes visible) OR on load if it's already in view
+    let started = false;
+    const tryStart = ()=>{
+      if(started) return;
+      const r = svg.parentElement.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // Start when the top of the figure is within the viewport
+      if(r.top < vh * 0.9 && r.bottom > 0){
+        started = true;
+        loop();
+        window.removeEventListener('scroll', tryStart);
+      }
+    };
+    window.addEventListener('scroll', tryStart, {passive:true});
+    tryStart();
+  })();
+
+  /* ============================================================
+     LHS scroll-spy nav — highlights the active section
+  ============================================================ */
+  (function(){
+    const nav = document.getElementById('pageNav');
+    if(!nav) return;
+    const links = [...nav.querySelectorAll('a[data-spy]')];
+    // Map each href -> link element(s) (Step 01 appears twice — under "About AIR Design System" and as a sub-link)
+    const targets = [...new Set(links.map(a => a.getAttribute('href')))]
+      .map(href => ({ id: href.slice(1), el: document.getElementById(href.slice(1)) }))
+      .filter(t => t.el);
+
+    function setActive(id){
+      links.forEach(a => {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+      });
+    }
+
+    // Use IntersectionObserver — the section closest to the top of viewport wins
+    const visible = new Map();
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          visible.set(e.target.id, e.intersectionRatio);
+        } else {
+          visible.delete(e.target.id);
+        }
+      });
+      // Pick the entry whose top is nearest to (and above) viewport top — fall back
+      // to the first visible
+      let bestId = null, bestTop = Infinity;
+      visible.forEach((_, id)=>{
+        const r = document.getElementById(id).getBoundingClientRect();
+        const dist = Math.abs(r.top);
+        if(r.top < window.innerHeight * 0.4 && dist < bestTop){
+          bestTop = dist; bestId = id;
+        }
+      });
+      if(bestId) setActive(bestId);
+    }, { rootMargin: '-20% 0px -55% 0px', threshold: [0, .25, .5, 1] });
+    targets.forEach(t => io.observe(t.el));
+
+    // Smooth-scroll on click (offset for the floating top nav)
+    links.forEach(a => {
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        const target = document.querySelector(href);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 24;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+  })();
+</script>
+
+<!-- Nav: mobile menu toggle + email copy-to-clipboard with toast feedback -->
+<script>
+  (function(){
+    const toggle = document.querySelector('.nav-menu-toggle');
+    const menu = document.getElementById('navMenu');
+    if(toggle && menu){
+      const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('is-open', open);
+      };
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('click', (e) => {
+        if(!toggle.contains(e.target) && !menu.contains(e.target)) setOpen(false);
+      });
+      menu.addEventListener('click', (e) => {
+        if(e.target.closest('a')) setOpen(false);
+      });
+      window.addEventListener('resize', () => { if(window.innerWidth > 720) setOpen(false); });
+    }
+
+    const toast = document.getElementById('email-toast');
+    const buttons = document.querySelectorAll('.nav-email');
+    if(!toast || !buttons.length) return;
+    let hideTimer = null;
+    async function copyText(text){
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch(_){}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+    buttons.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email || 'wongcheukyiu328@gmail.com';
+        await copyText(email);
+        const r = btn.getBoundingClientRect();
+        toast.style.left = (r.left + r.width/2) + 'px';
+        toast.style.top = r.bottom + 'px';
+        toast.classList.add('is-on');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => toast.classList.remove('is-on'), 1800);
+      });
+    });
+  })();
+</script>
+<script>
+  (function(){
+    /* Live site embeds (Fig. 02, Fig. 10): render at desktop width, scale to fit the column */
+    [].forEach.call(document.querySelectorAll('.ds-stage'),function(st){
+      var fr=st.querySelector('.ds-live'); if(!fr) return;
+      var w=parseInt(fr.getAttribute('data-w')||'1400',10);
+      function fit(){ fr.style.transform='scale('+(st.clientWidth/w)+')'; }
+      fit();
+      if(window.ResizeObserver){ new ResizeObserver(fit).observe(st); } else { window.addEventListener('resize',fit); }
+    });
+  })();
+</script>
+<script>
+  /* Before/After loops: shrink to fit narrow screens instead of scrolling sideways */
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.wf-scroll'));
+    function fit(){ boxes.forEach(function(b){ var l=b.querySelector('.wf-loop'); l.style.zoom=1;
+      var r=b.clientWidth/l.scrollWidth; l.style.zoom=r<1?r:1; }); }
+    fit(); window.addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+  })();
+</script>
+<script>
+  /* Tabs (modal spec, loading patterns): each tablist switches its own panels */
+  [].forEach.call(document.querySelectorAll('.spec-tabs[role=tablist],.scn-list[role=tablist]'),function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+    function pick(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
+    tabs.forEach(function(t,i){ t.addEventListener('click',function(){pick(t)});
+      t.addEventListener('keydown',function(e){ var nx=e.key==='ArrowRight'||e.key==='ArrowDown', pv=e.key==='ArrowLeft'||e.key==='ArrowUp'; if(nx||pv){ e.preventDefault(); var n=tabs[(i+(nx?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); }}); });
+  });
+</script>
+
+<!-- Back button (top-left) — returns to the homepage project list -->
+<style>
+  .back-btn{position:fixed;top:16px;left:max(16px,env(safe-area-inset-left,0px));z-index:56;
+    display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border-radius:999px;
+    background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(14,13,12,.08);
+    font:500 14px/1 'Inter','Inter Tight',system-ui,sans-serif;color:#0e0d0c;text-decoration:none;
+    transition:background .2s ease,transform .2s ease}
+  .back-btn:hover{background:#fff}
+  .back-btn:hover svg{transform:translateX(-2px)}
+  .back-btn svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+  @media (max-width:720px){.back-btn{width:48px;padding:0;justify-content:center}.back-btn span{display:none}}
+</style>
+<a class="back-btn" href="../index.html#work" aria-label="Back to homepage">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Back</span>
+</a>
+<script>
+  /* If the visitor came from this site, go back in history so the homepage keeps its scroll position */
+  (function(){
+    const b=document.querySelector('.back-btn'); if(!b) return;
+    b.addEventListener('click',e=>{
+      try{ if(document.referrer && new URL(document.referrer).host===location.host && history.length>1){ e.preventDefault(); history.back(); } }catch(_){}
+    });
+  })();
+</script>
+</body>
+</html>
