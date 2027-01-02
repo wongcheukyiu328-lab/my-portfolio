@@ -2682,6 +2682,12 @@
     .split > .work .proj-hero img[src="ant-bank-thumb.png"]{object-fit:cover !important;object-position:center}
   }
 
+  /* AIR demo site card */
+  .proj-hero.demo-site-hero{background:#E8EEF2 !important}
+  .proj-hero.demo-site-hero img{position:absolute !important;left:9% !important;right:9% !important;top:6% !important;
+    width:82% !important;height:auto !important;object-fit:initial !important;border-radius:12px;
+    box-shadow:0 12px 32px rgba(0,37,54,.12);transform:none !important;transition:transform .5s cubic-bezier(.2,.7,.2,1) !important}
+  .proj-card:hover .proj-hero.demo-site-hero img{transform:translateY(-4px) !important}
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2821,6 +2827,16 @@
           <h3>AIR Design System</h3>
           <p>Rebuilding as a set of agentic skills</p>
           <a class="proj-cta" href="projects/air.html">View project<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <a class="proj-hero demo-site-hero" href="projects/air-demo.html" aria-label="Read AIR demo site case study">
+          <img src="assets/air-demo-site.webp" alt="AIR demo site: Discover AIR Kit product capabilities, with use-case cards for user onboarding, data monetization, agentic commerce and wallets &amp; payments." loading="lazy">
+        </a>
+        <div class="proj-meta">
+          <h3>AIR Demo Site</h3>
+          <p>Self-serve demos for business partners</p>
         </div>
       </article>
 
