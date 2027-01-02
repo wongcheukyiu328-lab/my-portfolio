@@ -2684,10 +2684,12 @@
 
   /* AIR demo site card */
   .proj-hero.demo-site-hero{background:#E8EEF2 !important}
-  .proj-hero.demo-site-hero img{position:absolute !important;left:9% !important;right:9% !important;top:6% !important;
-    width:82% !important;height:auto !important;object-fit:initial !important;border-radius:12px;
+  .proj-hero.demo-site-hero img,.proj-hero.demo-site-hero video{position:absolute !important;left:6% !important;right:6% !important;top:8% !important;
+    width:88% !important;height:auto !important;object-fit:initial !important;border-radius:12px;
     box-shadow:0 12px 32px rgba(0,37,54,.12);transform:none !important;transition:transform .5s cubic-bezier(.2,.7,.2,1) !important}
-  .proj-card:hover .proj-hero.demo-site-hero img{transform:translateY(-4px) !important}
+  .proj-card:hover .proj-hero.demo-site-hero :is(img,video){transform:translateY(-4px) !important}
+  /* mobile: caption sits below the card, so centre the video vertically */
+  @media (max-width:1023px){ .proj-hero.demo-site-hero :is(img,video){top:50% !important;transform:translateY(-50%) !important} }
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -2832,7 +2834,7 @@
 
       <article class="proj-card">
         <a class="proj-hero demo-site-hero" href="projects/air-demo.html" aria-label="Read AIR demo site case study">
-          <img src="assets/air-demo-site.webp" alt="AIR demo site: Discover AIR Kit product capabilities, with use-case cards for user onboarding, data monetization, agentic commerce and wallets &amp; payments." loading="lazy">
+          <video src="assets/demo-site/cover.mp4" poster="assets/demo-site/cover.jpg" muted loop playsinline autoplay preload="metadata" aria-label="AIR demo site: a Reusable KYC walkthrough where Tanaka logs in to Spendify with the AIR Account he made at Neon Finance."></video>
         </a>
         <div class="proj-meta">
           <h3>AIR Demo Site</h3>
