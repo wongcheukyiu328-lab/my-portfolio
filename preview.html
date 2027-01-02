@@ -2670,6 +2670,18 @@
   /* AIR demo scenes are drawn at desktop size — scale them to the card */
   .aa-scene{transform-origin:center}
 
+  /* ===== Mobile spacing: intro hugs its content; 80px gap to the projects ===== */
+  @media (max-width:1023px){
+    .split > .hero.hero-scroll,
+    .split > .hero.hero-scroll .hero-stage,
+    .split > .hero.hero-scroll .hero-centered{height:auto !important;min-height:0 !important}
+    .split > .hero.hero-scroll,.split > .hero.hero-scroll .hero-stage{padding-bottom:0 !important}
+    .split > .work{padding-top:80px !important}
+    /* images fill the card (no grey bands) */
+    .split > .work .proj-hero.airkit-hero img,
+    .split > .work .proj-hero img[src="ant-bank-thumb.png"]{object-fit:cover !important;object-position:center}
+  }
+
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
