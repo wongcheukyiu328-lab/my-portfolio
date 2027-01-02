@@ -895,6 +895,8 @@
   .cs-clip{margin-top:20px !important}
   /* captions inside the article body use the same caption style as other figures */
   .chap-body .fig-caption{font-size:12px !important;line-height:1.4 !important;color:rgb(122,118,113) !important}
+  .figure.cs-img.cs-img--inline{margin-top:20px}
+  .cs-img--inline + .fig-caption{margin:14px 0 8px !important}
   .cs-sub{margin:28px 0 8px;font-family:'General Sans','Inter',system-ui,sans-serif;font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--ink,#0e0d0c)}
   .p-intro .cs-sub:first-child{margin-top:0}
   .p-hero .figure.ds-figure.demo-site{margin-top:28px}
@@ -1022,6 +1024,10 @@
           infrastructure product while the product is still under development.
           Why this is a good problem to solve:
         </p>
+        <figure class="figure cs-img cs-img--inline">
+        <img src="../assets/demo-site/fig1-figma-demos.webp" width="1600" height="1100" loading="lazy" alt="A Figma canvas of bespoke partner demos: rows of prototype screens for verify flows, joined by prototype connection lines.">
+      </figure>
+      <p class="fig-caption">Fig. 01: Custom demos built on Figma in Q4 2025</p>
         <ol class="cs-points">
           <li><b>Opportunity cost of resources.</b> In Q4 2025, design created
             30+ bespoke demos to support business pitches that required 90+ hours
@@ -1037,10 +1043,7 @@
             generalized by different templates.</li>
         </ol>
       </div>
-      <figure class="figure cs-img">
-        <img src="../assets/demo-site/fig1-figma-demos.webp" width="1600" height="1100" loading="lazy" alt="A Figma canvas of bespoke partner demos: rows of prototype screens for verify flows, joined by prototype connection lines.">
-      </figure>
-      <p class="fig-caption">Fig. 01: Custom demos built on Figma</p>
+
     </article>
   </div>
 </section>
