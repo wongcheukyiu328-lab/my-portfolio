@@ -2650,6 +2650,38 @@
   @media (min-width:1024px){
     html.role-detail-open .split > .hero.hero-scroll{height:100vh !important;height:100dvh !important}
   }
+  /* ===== Mobile & tablet: projects in a horizontal, swipeable row ===== */
+  @media (max-width:1023px){
+    .split > .work{padding-left:0 !important;padding-right:0 !important}
+    .split > .work .wrap{padding-left:0 !important;padding-right:0 !important}
+    .split > .work .proj-grid{
+      display:flex !important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+      scroll-snap-type:x mandatory;scroll-padding-left:max(16px,var(--pad));
+      padding:0 max(16px,var(--pad)) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .split > .work .proj-grid::-webkit-scrollbar{display:none}
+    .split > .work .proj-col{display:contents}
+    .split > .work .proj-card{flex:0 0 min(86vw,460px);scroll-snap-align:start;margin:0 !important}
+    .split > .work .proj-hero{aspect-ratio:4/3 !important;height:auto !important}
+    /* show the whole image instead of cropping it */
+    .split > .work .proj-hero.airkit-hero img,
+    .split > .work .proj-hero img[src="ant-bank-thumb.png"]{object-fit:contain !important;transform:none !important}
+    .split > .work .proj-meta{margin-top:12px}
+  }
+  /* AIR demo scenes are drawn at desktop size — scale them to the card */
+  .aa-scene{transform-origin:center}
+
+  /* ===== Mobile spacing: intro hugs its content; 80px gap to the projects ===== */
+  @media (max-width:1023px){
+    .split > .hero.hero-scroll,
+    .split > .hero.hero-scroll .hero-stage,
+    .split > .hero.hero-scroll .hero-centered{height:auto !important;min-height:0 !important}
+    .split > .hero.hero-scroll,.split > .hero.hero-scroll .hero-stage{padding-bottom:0 !important}
+    .split > .work{padding-top:80px !important}
+    /* images fill the card (no grey bands) */
+    .split > .work .proj-hero.airkit-hero img,
+    .split > .work .proj-hero img[src="ant-bank-thumb.png"]{object-fit:cover !important;object-position:center}
+  }
+
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -3530,6 +3562,18 @@
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(email).then(show,()=>{fallback(email);show();}); }
       else { fallback(email); show(); }
     });
+  })();
+</script>
+
+<script>
+  /* Scale the AIR demo scenes to fit the card (they are laid out for a ~711px-wide card) */
+  (function(){
+    const hero=document.querySelector('.split .proj-hero.air-demo'); if(!hero) return;
+    const scenes=hero.querySelectorAll('.aa-scene');
+    const fit=()=>{ const k=Math.min(1, hero.clientWidth/640, hero.clientHeight/480);
+      scenes.forEach(s=>{ s.style.transform = k<1 ? `scale(${k.toFixed(3)})` : ''; }); };
+    fit(); window.addEventListener('resize',fit);
+    if('ResizeObserver' in window) new ResizeObserver(fit).observe(hero);
   })();
 </script>
 </body></html>
