@@ -930,6 +930,12 @@
   .cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;align-items:start}
   .cs-pair .figure.cs-img{margin:0}
   @media (max-width:640px){.cs-pair{grid-template-columns:1fr}}
+  /* Fig. 01 handwritten note, same style as the Fig. 08 review notes on air.html */
+  .hn-wrap{position:relative}
+  .chap-body .hn-note,.hn-note{position:absolute;top:50%;left:calc(100% + 32px);width:240px;transform:translateY(-50%) rotate(-2deg);margin:0;font:26px/1.05 'Reenie Beanie',cursive;color:#C8325A;text-wrap:balance}
+  @media (max-width:1359px){
+    .chap-body .hn-note,.hn-note{position:static;width:auto;transform:none;margin:12px 0 10px;font-size:22px;line-height:1.15}
+  }
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -1018,9 +1024,12 @@
           infrastructure product while the product is still under development.
           Why this is a good problem to solve:
         </p>
+        <div class="hn-wrap">
         <figure class="figure cs-img cs-img--inline">
         <img src="../assets/demo-site/fig1-figma-demos.webp" width="1600" height="1100" loading="lazy" alt="A Figma canvas of bespoke partner demos: rows of prototype screens for verify flows, joined by prototype connection lines.">
       </figure>
+        <p class="hn-note">Still took effort to do these with agentic workflows, lots of context input</p>
+        </div>
       <p class="fig-caption">Fig. 01: Custom demos built on Figma in Q4 2025</p>
         <ol class="cs-points">
           <li><b>Opportunity cost of resources.</b> In Q4 2025, design created
